@@ -6,7 +6,6 @@ public class CollaborationSearchRequest
 {
     public string? SessionId { get; set; }
 
-    [Required]
-    [MinLength(3)]
+    [Required, StringLength(1000, MinimumLength = 3)]
     public string Message { get; set; } = string.Empty;
 }

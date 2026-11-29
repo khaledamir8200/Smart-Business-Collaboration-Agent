@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Ai/">
+    <File Path="AI/agentTrial.py" />
+  </Folder>
   <Folder Name="/Backend/">
     <Project Path="Backend/SmartBusinessCollaborationAgent.API/SmartBusinessCollaborationAgent.API.csproj" />
   </Folder>
