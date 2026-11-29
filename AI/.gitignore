@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+AI/data/
+AI/eval_results.json
+AI/companies_backup.csv

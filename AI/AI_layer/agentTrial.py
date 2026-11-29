@@ -6,6 +6,9 @@ What it does:
   2. AGENT LOOP - plans -> searches -> scores -> self-checks -> submits ranked partners
   3. FOLLOW-UP  - the user can ask "why?" or say "only Cairo" and the agent answers / re-runs
 
+V2 changes: scoring weights are a parameter, contact fields exist (never seen by the LLM),
+synonym-aware 'mutual needs', CSV upload registration, goal/budget kept in the profile.
+
 Setup (PowerShell):
     pip install openai
     $env:GROQ_API_KEY="your-key"
@@ -19,26 +22,43 @@ import re
 import time
 from pathlib import Path
 
-from openai import OpenAI, RateLimitError
-
+from openai import APIConnectionError, APITimeoutError, OpenAI, RateLimitError
 MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
 client = OpenAI(
     base_url=os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1"),
     api_key=os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "not-set",
+    max_retries=0, 
 )
 
 
+USAGE = {"calls": 0, "tokens": 0}   # printed at the end of agentTrial.py so you can see the cost of a run
+
+
 def llm_call(**kwargs):
-    """Call the LLM; wait and retry if the free tier says 'too many requests'."""
+    """Call the LLM and print one progress line per call. Retries on 'too many requests' (not when the
+    DAILY token limit is used up) and on timeouts / network errors."""
     for attempt in range(4):
+        t0 = time.time()
         try:
-            return client.chat.completions.create(model=MODEL, **kwargs)
-        except RateLimitError:
+            resp = client.chat.completions.create(model=MODEL, **kwargs)
+            u = getattr(resp, "usage", None)
+            used = getattr(u, "total_tokens", 0) or 0
+            USAGE["calls"] += 1
+            USAGE["tokens"] += used
+            print(f"[LLM] call {USAGE['calls']}: {time.time() - t0:.1f}s, {used} tokens "
+                  f"(total so far {USAGE['tokens']})", flush=True)
+            return resp
+        except RateLimitError as e:
+            msg = str(e)
+            print(f"[LLM] RATE LIMIT (attempt {attempt + 1}/4): {msg[:300]}", flush=True)
+            if attempt == 3 or "(TPD)" in msg or "per day" in msg.lower():
+                raise
+            time.sleep(15 * (attempt + 1))
+        except (APITimeoutError, APIConnectionError) as e:
+            print(f"[LLM] timeout / network problem (attempt {attempt + 1}/4): {repr(e)[:150]}", flush=True)
             if attempt == 3:
                 raise
-            time.sleep(5 * (attempt + 1))
-
-
+            time.sleep(3)
 # ---------------------------------------------------------------
 # 1. DATA + SCORING (plain Python - no AI, fully explainable)
 # ---------------------------------------------------------------
@@ -46,14 +66,54 @@ def tokens(text):
     return {t.strip().lower() for t in (text or "").split(";") if t.strip()}
 
 
+FIELDS = ["id", "name", "industry", "description", "target_audience", "city", "size",
+          "offers", "looking_for", "email", "phone", "website", "source"]
+
+
+def find_companies_csv():
+    """Where is companies.csv? Order: env COMPANIES_CSV, then next to this file, then the usual nearby folders."""
+    here = Path(__file__).resolve().parent
+    env = os.getenv("COMPANIES_CSV")
+    candidates = ([Path(env)] if env else []) + [
+        here / "companies.csv", here / "data" / "companies.csv",
+        here.parent / "companies.csv", here.parent / "data" / "companies.csv",
+        here.parent.parent / "data" / "companies.csv",
+    ]
+    for c in candidates:
+        if c.is_file():
+            return c
+    raise FileNotFoundError("companies.csv not found. Looked in:\n  " + "\n  ".join(str(c) for c in candidates)
+                            + "\nPut it in one of these places or set $env:COMPANIES_CSV=\"full\\path\\companies.csv\"")
+
+
 def load_companies(path=None):
-    path = path or Path(__file__).parent / "companies.csv"
-    with open(path, encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+    path = path or find_companies_csv()
+    with open(path, encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r.setdefault("source", "sample")
+        for k in (r.get("email"),) and ("email", "phone", "website"):
+            r[k] = (r.get(k) or "").strip()
+    return rows
+
+def contact_of(c):
+    """Contact details exactly as stored. None = 'Not in our data'. Never shown to the LLM."""
+    return {k: (c.get(k) or "").strip() or None for k in ("email", "phone", "website")}
 
 
-COMPANIES = load_companies()
+COMPANIES = load_companies()      # default data source; replace it with set_companies(rows_from_db)
 BY_ID = {c["id"]: c for c in COMPANIES}
+
+
+def set_companies(rows):
+    """Backend hook: give the AI layer the companies (list of dicts with the FIELDS keys, from your
+    database). Updates the shared lists IN PLACE. Call at startup and again after any upload."""
+    COMPANIES[:] = [{**{k: "" for k in FIELDS}, **r} for r in rows]
+    BY_ID.clear()
+    BY_ID.update({c["id"]: c for c in COMPANIES})
+    return len(COMPANIES)
+
+
 INDUSTRIES = sorted({c["industry"] for c in COMPANIES})
 AUDIENCES = sorted({t for c in COMPANIES for t in tokens(c["target_audience"])})
 NEEDS = sorted({t for c in COMPANIES for col in ("offers", "looking_for") for t in tokens(c[col])})
@@ -75,30 +135,118 @@ for a, others in _PAIRS.items():
 
 
 def overlap(a, b):
+    """Exact keyword overlap (the v1 method, kept as an evaluation baseline)."""
     a, b = tokens(a), tokens(b)
     if not a or not b:
         return 0.0
     return len(a & b) / min(len(a), len(b))
 
 
-def score_pair(me, other):
-    industry = 35 if other["industry"] in COMPLEMENTARY.get(me.get("industry", ""), set()) else 0
-    audience = 25 * overlap(me.get("target_audience"), other["target_audience"])
-    city = 15 if me.get("city", "").lower() == other["city"].lower() and me.get("city") else 0
-    need = (overlap(me.get("looking_for"), other["offers"]) +
-            overlap(other["looking_for"], me.get("offers"))) / 2
-    size = 10 if me.get("size") == other["size"] else 0
-    breakdown = {"industry_fit": round(industry, 1), "audience_overlap": round(audience, 1),
-                 "same_city": city, "mutual_needs": round(15 * need, 1), "similar_size": size}
+# ---- scoring weights are a PARAMETER (Settings sliders, Decide what-if, learning loop) ----
+DEFAULT_WEIGHTS = {"industry_fit": 35, "audience_overlap": 25, "same_city": 15,
+                   "mutual_needs": 15, "similar_size": 10}
+CRITERIA = list(DEFAULT_WEIGHTS)
+
+
+def normalize_weights(w=None):
+    """Any non-negative numbers -> weights that always add up to 100."""
+    out = {}
+    for k, d in DEFAULT_WEIGHTS.items():
+        try:
+            v = float((w or {}).get(k, d))
+        except (TypeError, ValueError):
+            v = float(d)
+        out[k] = max(v, 0.0)
+    total = sum(out.values())
+    if total <= 0:
+        return dict(DEFAULT_WEIGHTS)
+    return {k: round(v * 100 / total, 2) for k, v in out.items()}
+
+
+CURRENT_WEIGHTS = dict(DEFAULT_WEIGHTS)   # per-process default; the backend owns persistence
+
+
+def get_weights():
+    return dict(CURRENT_WEIGHTS)
+
+
+def set_weights(w):
+    """Set the default weights used when a function is called without weights=. Returns normalised weights.
+    (Save them yourself in the database; nothing is written to disk here.)"""
+    global CURRENT_WEIGHTS
+    CURRENT_WEIGHTS = normalize_weights(w)
+    return get_weights()
+
+
+# ---- "mutual needs": synonym groups + shared word pieces (fixes weak keyword-only scores) ----
+# EDIT THESE to match the vocabulary in your companies.csv  (print it with: python -c
+# "import agentTrial as a; print(a.NEEDS)"). Tokens that are not listed are simply ignored.
+SYNONYM_GROUPS = [
+    {"photography", "photo_shoots", "video", "video_production", "content_creation", "lookbook", "reels"},
+    {"social_media", "digital_marketing", "online_ads", "advertising", "marketing", "ads",
+     "influencer_marketing", "influencer_reach", "influencers", "brand_visibility", "branding",
+     "campaign_reach"},
+    {"venue", "venues", "event_space", "space", "coworking_space", "pop_up"},
+    {"printing", "merchandise", "merch", "branded_merchandise", "packaging"},
+    {"delivery", "logistics", "shipping", "distribution", "same_day_delivery", "warehousing"},
+    {"sponsorship", "sponsors", "funding", "brand_partnerships"},
+    {"events", "event_planning", "event_organizing", "activations", "community", "student_reach"},
+    {"catering", "food", "beverages", "food_supply"},
+    {"training", "coaching", "workshops", "fitness_classes"},
+]
+_SYN = {}
+for _i, _g in enumerate(SYNONYM_GROUPS):
+    for _t in _g:
+        _SYN.setdefault(_t, set()).add(_i)
+
+
+def need_similarity(a, b):
+    """1.0 identical, 0.7 same synonym group, 0.5 share a word piece, else 0."""
+    if a == b:
+        return 1.0
+    if _SYN.get(a, set()) & _SYN.get(b, set()):
+        return 0.7
+    pa = {w for w in a.split("_") if len(w) > 3}
+    pb = {w for w in b.split("_") if len(w) > 3}
+    return 0.5 if pa & pb else 0.0
+
+
+def soft_overlap(a, b):
+    a, b = tokens(a), tokens(b)
+    if not a or not b:
+        return 0.0
+    small, large = (a, b) if len(a) <= len(b) else (b, a)
+    return sum(max(need_similarity(x, y) for y in large) for x in small) / len(small)
+
+
+def fractions(me, other, synonyms=True):
+    """Raw 0..1 value of each criterion (no weights). Used by scoring, decisions, learning."""
+    fn = soft_overlap if synonyms else overlap
+    my_city = (me.get("city") or "").lower()
+    return {
+        "industry_fit": 1.0 if other["industry"] in COMPLEMENTARY.get(me.get("industry", ""), set()) else 0.0,
+        "audience_overlap": overlap(me.get("target_audience"), other["target_audience"]),
+        "same_city": 1.0 if my_city and my_city == other["city"].lower() else 0.0,
+        "mutual_needs": (fn(me.get("looking_for"), other["offers"]) +
+                         fn(other["looking_for"], me.get("offers"))) / 2,
+        "similar_size": 1.0 if me.get("size") == other["size"] else 0.0,
+    }
+
+
+def score_pair(me, other, weights=None, synonyms=True):
+    """Returns (total 0-100, breakdown). weights=None uses the saved Settings weights."""
+    w = CURRENT_WEIGHTS if weights is None else normalize_weights(weights)
+    fr = fractions(me, other, synonyms)
+    breakdown = {k: round(fr[k] * w[k], 1) for k in CRITERIA}
     return round(sum(breakdown.values()), 1), breakdown
 
 
-def ranked_candidates(me, industries=None, limit=None):
+def ranked_candidates(me, industries=None, limit=None, weights=None, synonyms=True):
     rows = []
     for c in COMPANIES:
         if industries and c["industry"] not in industries:
             continue
-        s, b = score_pair(me, c)
+        s, b = score_pair(me, c, weights, synonyms)
         rows.append((s, b, c))
     rows.sort(key=lambda x: x[0], reverse=True)
     return rows[:limit] if limit else rows
@@ -122,6 +270,10 @@ def clean_profile(p, base=None):
     for k, vocab in (("target_audience", AUDIENCES), ("offers", NEEDS), ("looking_for", NEEDS)):
         if p.get(k) is not None:
             out[k] = ";".join(t for t in _norm_tokens(p[k]) if t in vocab)
+    for k, allowed in (("goal", {"reach", "sales", "events", "credibility"}),
+                       ("budget", {"low", "medium", "high"})):
+        if str(p.get(k) or "").lower() in allowed:
+            out[k] = str(p[k]).lower()
     if str(out.get("size", "")).lower() not in {"small", "medium", "large"}:
         out["size"] = "small"
     else:
@@ -312,15 +464,17 @@ def fallback_result(me, top_n=5):
 
 
 def match(me, user_text="", extra=""):
-    """Run the agent. Falls back to pure scoring if the LLM fails."""
-    try:
-        out = run_agent(me, user_text, extra)
-        if out["result"]:
-            result = finalize(me, out["result"])
-            if result["recommendations"]:
-                return {"status": "ok", "trace": out["trace"], "result": result}
-    except Exception as e:
-        print("Agent failed, using fallback:", e)
+    """Run the agent (2 attempts). Falls back to pure scoring if the LLM fails."""
+    for attempt in range(2):
+        try:
+            out = run_agent(me, user_text, extra)
+            if out["result"]:
+                result = finalize(me, out["result"])
+                if result["recommendations"]:
+                    return {"status": "ok", "trace": out["trace"], "result": result}
+            print(f"Agent attempt {attempt + 1}: no usable result. Last trace items:", out["trace"][-3:])
+        except Exception as e:
+            print(f"Agent attempt {attempt + 1} failed:", repr(e)[:300])
     return {"status": "fallback", "trace": [], "result": fallback_result(me)}
 
 
@@ -336,18 +490,28 @@ Decide ONE action and return ONLY a JSON object:
 
 - "answer": the user asks a question (why a company ranks where it does, why one is missing,
   compare two, explain a score). Put the reply in "answer" using ONLY the data provided
-  (scores and breakdowns are out of: industry_fit 35, audience_overlap 25, same_city 15,
-  mutual_needs 15, similar_size 10). Max 80 words.
+  (each breakdown value is out of its maximum, given in score_maxima). Max 80 words.
 - "refine": the user wants different results (a filter, an exclusion, other needs, a new goal,
   a different tone for messages). Put changed profile fields in "profile_updates"
   (allowed values: industry in {INDUSTRIES}; audience in {AUDIENCES}; offers/looking_for in {NEEDS};
   city in English) and a short English instruction for the search agent in "instructions"
   (for example: "exclude Nile Events; prefer partners that target students; write messages casually").
-Write "answer" in the user's language."""
+Write "answer" in the user's language.
+    - If several candidates have the same score, say they are tied and the order between them is not meaningful.
+   Never invent reasons that are not in the data provided (for example alphabetical order)."""
 
 
-def chat(session_id, message):
-    s = SESSIONS.setdefault(session_id, {"profile": None, "msgs": [], "result": None})
+def new_state():
+    """Empty conversation state. The backend stores this dict (it is JSON-serialisable) per user."""
+    return {"profile": None, "msgs": [], "result": None, "hints": {}}
+
+
+def chat_state(state, message, hints=None):
+    """One chat turn. `state` comes from your database (or new_state()) and is updated IN PLACE;
+    save it again after the call. hints (optional): {'goal','budget','city'} from the Onboard form."""
+    s = state
+    if hints:
+        s["hints"] = {k: v for k, v in hints.items() if v}
     s["msgs"].append({"role": "user", "content": message})
     try:
         out = _first_turn(s) if s["profile"] is None else _follow_up(s, message)
@@ -355,6 +519,12 @@ def chat(session_id, message):
         out = {"mode": "error", "reply": f"Sorry, something went wrong ({str(e)[:100]}). Please try again.",
                "profile": s["profile"], "status": "error", "trace": [], "result": None}
     s["msgs"].append({"role": "assistant", "content": out["reply"]})
+    return out
+
+
+def chat(session_id, message, hints=None):
+    """Convenience wrapper that keeps the state in memory (demo / agentTrial.py test only)."""
+    out = chat_state(SESSIONS.setdefault(session_id, new_state()), message, hints)
     out["session_id"] = session_id
     return out
 
@@ -365,7 +535,7 @@ def _first_turn(s):
     if p.get("question") and not p.get("industry"):
         return {"mode": "clarify", "reply": p["question"], "profile": None,
                 "status": "ok", "trace": [], "result": None}
-    profile = clean_profile(p)
+    profile = clean_profile({**p, **s.get("hints", {})})
     res = match(profile, user_text=user_text)
     s["profile"], s["result"] = profile, res["result"]
     return {"mode": "new", "reply": res["result"].get("plan_summary") or "Here are my top picks.",
@@ -380,7 +550,7 @@ def _follow_up(s, message):
                   "offers": c["offers"], "looking_for": c["looking_for"],
                   "score": score_pair(me, c)[0], "breakdown": score_pair(me, c)[1]}
                  for c in COMPANIES if c["name"].lower() in message.lower()]
-    ctx = {"profile": me,
+    ctx = {"profile": me, "score_maxima": get_weights(),
            "current_recommendations": [{"rank": r["rank"], "name": r["name"], "score": r["score"]}
                                        for r in (s["result"] or {}).get("recommendations", [])],
            "rejected_by_agent": (s["result"] or {}).get("rejected", []),
@@ -411,4 +581,5 @@ if __name__ == "__main__":
     for r in (out["result"] or {}).get("recommendations", []):
         print(f"  #{r['rank']} {r['name']} - {r['score']}")
     out = chat("test", "Why is the first one ranked first?")
-    print("\nFollow-up:", out["reply"])
+    print("\nFollow-up:", out["reply"]),
+    print("LLM usage this run:", USAGE)
