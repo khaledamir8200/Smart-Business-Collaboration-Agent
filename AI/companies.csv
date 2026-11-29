@@ -1,0 +1,501 @@
+id,name,industry,description,target_audience,city,size,offers,looking_for,source
+1,Nile Bites,food_beverage,Healthy meal prep service based in Cairo,students;families,Cairo,small,catering,social_media;event_planning,synthetic
+2,Lotus Reach,influencer_marketing,Lifestyle creator agency based in Giza,gen_z;young_adults;women,Giza,small,influencers,brand_clients;photography,synthetic
+3,Cairo Frames,photography,Commercial video production house based in Suez,young_adults;gen_z;women,Suez,small,photography;video_production,brand_clients;social_media,synthetic
+4,Spark Wear,fashion,Streetwear brand based in Tanta,gen_z;young_adults,Tanta,small,brand_visibility;apparel;merchandise,social_media;event_planning;photography,synthetic
+5,Orbit Press,printing,Custom printing for merchandise based in Giza,young_adults;professionals,Giza,small,merchandise;printing;packaging,brand_clients;shipping,synthetic
+6,Sphinx Growth,digital_marketing,Branding and content studio based in Cairo,young_adults;women;professionals,Cairo,small,ads;branding;social_media;content_creation,event_planning;photography;brand_clients,synthetic
+7,Karnak Media,digital_marketing,Social media agency based in Giza,gen_z;professionals,Giza,medium,social_media;ads;content_creation;branding,event_planning;brand_clients;photography,synthetic
+8,Golden Collab,influencer_marketing,Lifestyle creator agency based in Tanta,women;young_adults,Tanta,small,brand_visibility,brand_clients;photography,synthetic
+9,Oasis Nest,coworking,Coworking space for freelancers based in Alexandria,professionals;students;young_adults,Alexandria,small,community,event_planning;social_media;catering,synthetic
+10,Pyramid Print,printing,Custom printing for merchandise based in Mansoura,professionals;young_adults,Mansoura,large,packaging,brand_clients;shipping,synthetic
+11,Sphinx Works,coworking,Creative workspace based in Giza,professionals;students;young_adults,Giza,small,venues,event_planning;social_media,synthetic
+12,Karnak Apparel,fashion,Casual clothing brand based in Hurghada,young_adults;men,Hurghada,medium,merchandise,printing;shipping,synthetic
+13,Maadi Press,printing,Packaging and label printing based in Tanta,professionals;young_adults,Tanta,medium,packaging;merchandise,brand_clients;shipping,synthetic
+14,Sphinx Threads,fashion,Streetwear brand based in Port Said,young_adults;gen_z,Port Said,small,brand_visibility,event_planning;influencers,synthetic
+15,Cedar Events,events,Concert and festival organizer based in Giza,gen_z;families,Giza,large,venues;student_reach,merchandise;photography;social_media,synthetic
+16,Horus Atelier,fashion,Sportswear label based in Cairo,men;young_adults;women,Cairo,medium,merchandise;brand_visibility;apparel,event_planning;social_media,synthetic
+17,Sinai Studio,fashion,Casual clothing brand based in Cairo,gen_z;women,Cairo,small,apparel;merchandise;brand_visibility,photography;shipping,synthetic
+18,Spark Kitchen,food_beverage,Healthy meal prep service based in Giza,students;young_adults,Giza,medium,brand_visibility;venues;catering,shipping;social_media,synthetic
+19,Sphinx Space,coworking,Startup hub and incubator based in Alexandria,young_adults;professionals;students,Alexandria,small,venues,social_media;catering,synthetic
+20,Nova Athletics,fitness,Boutique fitness studio based in Hurghada,women;young_adults;professionals,Hurghada,medium,community;venues;brand_visibility,social_media;influencers,synthetic
+21,Pearl Cafe,food_beverage,Healthy meal prep service based in Mansoura,families;professionals;students,Mansoura,medium,brand_visibility,photography;influencers;social_media,synthetic
+22,Pyramid Atelier,fashion,Streetwear brand based in Port Said,women;gen_z,Port Said,medium,apparel;brand_visibility,shipping;photography;printing,synthetic
+23,Pearl Kitchen,food_beverage,Bakery and dessert shop based in Giza,professionals;students,Giza,small,catering;venues,social_media;event_planning,synthetic
+24,Golden Creative,digital_marketing,Performance marketing agency based in Hurghada,young_adults;gen_z,Hurghada,large,branding;social_media,event_planning;photography,synthetic
+25,Falcon Studio,photography,Commercial video production house based in Cairo,professionals;young_adults,Cairo,medium,photography,social_media;brand_clients,synthetic
+26,Karnak Events,events,Brand activation agency based in Alexandria,students;gen_z;young_adults,Alexandria,small,brand_visibility;event_planning;student_reach;venues,social_media;catering,synthetic
+27,Cairo Studio,fashion,Casual clothing brand based in Giza,gen_z;young_adults;men,Giza,small,brand_visibility;apparel;merchandise,influencers;photography;event_planning,synthetic
+28,Alex Print,printing,Packaging and label printing based in Mansoura,young_adults;professionals,Mansoura,small,merchandise;printing,shipping;brand_clients,synthetic
+29,Memphis Zone,fitness,Modern gym based in Cairo,women;young_adults;professionals,Cairo,medium,brand_visibility;community;venues,influencers;apparel;sponsors,synthetic
+30,Maadi Influence,influencer_marketing,Lifestyle creator agency based in Alexandria,gen_z;young_adults;women,Alexandria,small,influencers,brand_clients;photography,synthetic
+31,Memphis Logistics,logistics,Fulfillment and warehousing company based in Giza,young_adults;professionals,Giza,small,shipping,ecommerce_clients;brand_visibility,synthetic
+32,Horus Fest,events,Corporate events agency based in Giza,families;gen_z,Giza,medium,student_reach;brand_visibility;venues,photography;merchandise;social_media,synthetic
+33,Golden Space,coworking,Startup hub and incubator based in Suez,students;professionals;young_adults,Suez,small,venues;community,catering;event_planning;social_media,synthetic
+34,Karnak Active,fitness,Boutique fitness studio based in Alexandria,men;professionals,Alexandria,small,community;venues,influencers;social_media,synthetic
+35,Bloom Print,printing,Large-format and signage printing based in Suez,young_adults;professionals,Suez,large,packaging;merchandise,shipping;brand_clients,synthetic
+36,Amun Desk,coworking,Startup hub and incubator based in Cairo,students;professionals;young_adults,Cairo,large,community,event_planning;catering,synthetic
+37,Cedar Active,fitness,CrossFit box based in Cairo,women;young_adults;professionals,Cairo,small,community;brand_visibility,sponsors;social_media;influencers,synthetic
+38,Delta Collab,influencer_marketing,Micro-influencer network based in Cairo,gen_z;young_adults,Cairo,small,brand_visibility,brand_clients;photography,synthetic
+39,Spark Logistics,logistics,Same-day delivery for online stores based in Alexandria,young_adults;professionals;families,Alexandria,small,same_day_delivery;shipping;warehousing,ecommerce_clients;brand_visibility,synthetic
+40,Sinai Desk,coworking,Creative workspace based in Cairo,professionals;students,Cairo,small,venues;community,social_media;catering;event_planning,synthetic
+41,Luxor Bites,food_beverage,Catering company based in Cairo,students;young_adults;families,Cairo,medium,brand_visibility;catering,social_media;shipping;influencers,synthetic
+42,Golden Voices,influencer_marketing,Creator talent management based in Giza,women;gen_z;young_adults,Giza,small,influencers;social_media,photography;brand_clients,synthetic
+43,Cedar Shipping,logistics,Same-day delivery for online stores based in Cairo,professionals;young_adults;families,Cairo,medium,warehousing;shipping;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+44,Aswan Express,logistics,Fulfillment and warehousing company based in Alexandria,professionals;families;young_adults,Alexandria,small,same_day_delivery;shipping,brand_visibility;ecommerce_clients,synthetic
+45,Luxor Collab,influencer_marketing,Creator talent management based in Giza,women;young_adults;gen_z,Giza,small,influencers,photography;brand_clients,synthetic
+46,Golden Influence,influencer_marketing,Creator talent management based in Cairo,women;young_adults;gen_z,Cairo,medium,influencers;social_media,photography;brand_clients,synthetic
+47,Sahara Collab,influencer_marketing,Micro-influencer network based in Cairo,young_adults;gen_z;women,Cairo,small,brand_visibility,photography;brand_clients,synthetic
+48,Alex Express,logistics,Nationwide shipping for small businesses based in Luxor,families;young_adults;professionals,Luxor,small,same_day_delivery;shipping;warehousing,brand_visibility;ecommerce_clients,synthetic
+49,Cairo Fest,events,Corporate events agency based in Tanta,families;young_adults;students,Tanta,medium,brand_visibility;student_reach;event_planning;venues,photography;catering,synthetic
+50,Horus Kitchen,food_beverage,Specialty cafe based in Cairo,students;young_adults,Cairo,small,venues;brand_visibility;catering,shipping;photography,synthetic
+51,Pyramid Express,logistics,Fulfillment and warehousing company based in Assiut,professionals;families,Assiut,small,shipping;warehousing;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+52,Memphis Nest,coworking,Startup hub and incubator based in Assiut,young_adults;students,Assiut,medium,community;venues,social_media;event_planning,synthetic
+53,Urban Frames,photography,Fashion and product photography studio based in Alexandria,women;gen_z,Alexandria,medium,video_production,brand_clients;social_media,synthetic
+54,Orbit Voices,influencer_marketing,Micro-influencer network based in Assiut,young_adults;women;gen_z,Assiut,small,social_media;brand_visibility,brand_clients;photography,synthetic
+55,Bloom Visuals,photography,Event photography and video team based in Cairo,professionals;young_adults,Cairo,small,photography;video_production,social_media;brand_clients,synthetic
+56,Lotus Studio,fashion,Sportswear label based in Cairo,gen_z;men;young_adults,Cairo,small,brand_visibility;merchandise,photography;shipping,synthetic
+57,Bloom Productions,events,Concert and festival organizer based in Cairo,gen_z;families;students,Cairo,small,venues,catering;social_media;photography,synthetic
+58,Maadi Express,logistics,Same-day delivery for online stores based in Giza,families;young_adults;professionals,Giza,small,warehousing;same_day_delivery,brand_visibility;ecommerce_clients,synthetic
+59,Sinai Graphics,printing,Packaging and label printing based in Suez,young_adults;professionals,Suez,small,packaging;merchandise;printing,brand_clients;shipping,synthetic
+60,Cedar Live,events,Brand activation agency based in Cairo,families;students;gen_z,Cairo,small,venues,sponsors;merchandise;social_media,synthetic
+61,Nova Voices,influencer_marketing,Micro-influencer network based in Cairo,young_adults;gen_z;women,Cairo,small,social_media;brand_visibility,photography;brand_clients,synthetic
+62,Orbit Boost,digital_marketing,Social media agency based in Hurghada,young_adults;women,Hurghada,medium,ads;content_creation;social_media,brand_clients;event_planning;photography,synthetic
+63,Bloom Athletics,fitness,Modern gym based in Hurghada,young_adults;professionals;women,Hurghada,small,venues,social_media;sponsors;apparel,synthetic
+64,Memphis Roasters,food_beverage,Healthy meal prep service based in Alexandria,young_adults;students;professionals,Alexandria,medium,venues;catering,shipping;social_media;event_planning,synthetic
+65,Giza Delivery,logistics,Nationwide shipping for small businesses based in Cairo,professionals;young_adults;families,Cairo,large,shipping;same_day_delivery,brand_visibility;ecommerce_clients,synthetic
+66,Nile Desk,coworking,Creative workspace based in Cairo,students;young_adults,Cairo,medium,venues;community,social_media;event_planning,synthetic
+67,Pharos Press,printing,Large-format and signage printing based in Alexandria,young_adults;professionals,Alexandria,small,merchandise;printing,shipping;brand_clients,synthetic
+68,Horus Studio,photography,Commercial video production house based in Cairo,gen_z;young_adults;women,Cairo,large,video_production;photography,social_media;brand_clients,synthetic
+69,Golden Gym,fitness,Yoga and wellness studio based in Suez,young_adults;professionals;men,Suez,small,community,apparel;influencers;social_media,synthetic
+70,Cairo Media,digital_marketing,Branding and content studio based in Giza,young_adults;women;gen_z,Giza,medium,content_creation;branding;ads;social_media,brand_clients;event_planning,synthetic
+71,Maadi Hub,coworking,Creative workspace based in Cairo,young_adults;students,Cairo,small,venues;community,catering;social_media,synthetic
+72,Delta Works,coworking,Startup hub and incubator based in Cairo,young_adults;professionals,Cairo,large,community;venues,catering;event_planning;social_media,synthetic
+73,Orbit Delivery,logistics,Same-day delivery for online stores based in Sharm El Sheikh,families;young_adults;professionals,Sharm El Sheikh,small,shipping;same_day_delivery;warehousing,ecommerce_clients;brand_visibility,synthetic
+74,Cedar Space,coworking,Creative workspace based in Sharm El Sheikh,professionals;students;young_adults,Sharm El Sheikh,small,venues;community,event_planning;catering,synthetic
+75,Sahara Atelier,fashion,Streetwear brand based in Giza,men;young_adults;gen_z,Giza,small,merchandise,printing;shipping,synthetic
+76,Zamalek Hub,coworking,Startup hub and incubator based in Cairo,young_adults;professionals;students,Cairo,medium,venues;community,social_media;event_planning;catering,synthetic
+77,Pharos Zone,fitness,CrossFit box based in Alexandria,women;professionals;men,Alexandria,small,venues;brand_visibility;community,social_media;influencers;apparel,synthetic
+78,Sphinx Cargo,logistics,Nationwide shipping for small businesses based in Mansoura,professionals;young_adults;families,Mansoura,large,warehousing;shipping;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+79,Urban Bites,food_beverage,Specialty cafe based in Port Said,students;young_adults;families,Port Said,medium,brand_visibility;catering,photography;shipping;social_media,synthetic
+80,Sinai Foods,food_beverage,Catering company based in Cairo,students;young_adults,Cairo,medium,catering;venues,influencers;event_planning,synthetic
+81,Nova Pack,printing,Packaging and label printing based in Cairo,young_adults;professionals,Cairo,small,merchandise,brand_clients;shipping,synthetic
+82,Pyramid Studio,fashion,Sportswear label based in Cairo,women;gen_z;young_adults,Cairo,small,merchandise;apparel,social_media;printing,synthetic
+83,Delta Print,printing,Large-format and signage printing based in Cairo,young_adults;professionals,Cairo,small,merchandise,shipping;brand_clients,synthetic
+84,Red Sea Foods,food_beverage,Bakery and dessert shop based in Giza,young_adults;professionals,Giza,large,catering,shipping;social_media,synthetic
+85,Golden Athletics,fitness,Modern gym based in Cairo,men;women,Cairo,small,community,apparel;sponsors,synthetic
+86,Cedar Lens,photography,Event photography and video team based in Giza,gen_z;professionals,Giza,small,video_production;photography,social_media;brand_clients,synthetic
+87,Horus Creative,digital_marketing,Branding and content studio based in Giza,gen_z;young_adults;professionals,Giza,small,social_media;ads;content_creation;branding,photography;brand_clients,synthetic
+88,Luxor Cafe,food_beverage,Healthy meal prep service based in Giza,families;professionals;students,Giza,small,venues,social_media;photography,synthetic
+89,Horus Roasters,food_beverage,Catering company based in Giza,families;students;young_adults,Giza,small,brand_visibility;venues,photography;event_planning;social_media,synthetic
+90,Pyramid Collab,influencer_marketing,Micro-influencer network based in Giza,women;young_adults,Giza,small,brand_visibility,photography;brand_clients,synthetic
+91,Nova Delivery,logistics,Nationwide shipping for small businesses based in Alexandria,young_adults;families;professionals,Alexandria,small,same_day_delivery;shipping,ecommerce_clients;brand_visibility,synthetic
+92,Zamalek Delivery,logistics,Same-day delivery for online stores based in Giza,professionals;young_adults;families,Giza,small,same_day_delivery;shipping,ecommerce_clients;brand_visibility,synthetic
+93,Aswan Roasters,food_beverage,Healthy meal prep service based in Cairo,students;families;professionals,Cairo,large,brand_visibility;venues,photography;event_planning,synthetic
+94,Aswan Desk,coworking,Startup hub and incubator based in Alexandria,students;professionals,Alexandria,medium,community;venues,catering;event_planning;social_media,synthetic
+95,Golden Boost,digital_marketing,Social media agency based in Cairo,gen_z;young_adults,Cairo,medium,social_media,event_planning;brand_clients;photography,synthetic
+96,Horus Gym,fitness,Boutique fitness studio based in Suez,young_adults;professionals;women,Suez,medium,community,influencers;sponsors;apparel,synthetic
+97,Falcon Desk,coworking,Coworking space for freelancers based in Hurghada,students;young_adults;professionals,Hurghada,medium,community;venues,social_media;event_planning,synthetic
+98,Delta Desk,coworking,Creative workspace based in Hurghada,students;professionals,Hurghada,small,community,social_media;event_planning;catering,synthetic
+99,Nova Kitchen,food_beverage,Bakery and dessert shop based in Port Said,professionals;students,Port Said,small,catering;venues,shipping;social_media,synthetic
+100,Alex Apparel,fashion,Casual clothing brand based in Suez,young_adults;gen_z,Suez,small,merchandise;apparel,influencers;shipping;photography,synthetic
+101,Lotus Kitchen,food_beverage,Catering company based in Giza,families;students,Giza,small,catering,photography;influencers;event_planning,synthetic
+102,Oasis Roasters,food_beverage,Specialty cafe based in Alexandria,young_adults;professionals,Alexandria,small,venues;catering;brand_visibility,event_planning;shipping,synthetic
+103,Luxor Foods,food_beverage,Specialty cafe based in Giza,professionals;students;young_adults,Giza,large,brand_visibility;catering,event_planning;shipping;photography,synthetic
+104,Golden Foods,food_beverage,Bakery and dessert shop based in Mansoura,students;young_adults,Mansoura,small,catering;venues;brand_visibility,social_media;event_planning,synthetic
+105,Delta Shipping,logistics,Same-day delivery for online stores based in Cairo,professionals;young_adults,Cairo,small,warehousing;same_day_delivery;shipping,brand_visibility;ecommerce_clients,synthetic
+106,Cedar Threads,fashion,Casual clothing brand based in Cairo,men;women;young_adults,Cairo,medium,brand_visibility;apparel,printing;influencers;event_planning,synthetic
+107,Pharos Creators,influencer_marketing,Micro-influencer network based in Mansoura,young_adults;gen_z;women,Mansoura,small,social_media,photography;brand_clients,synthetic
+108,Bloom Graphics,printing,Packaging and label printing based in Cairo,young_adults;professionals,Cairo,medium,merchandise;packaging,brand_clients;shipping,synthetic
+109,Giza Pixel,photography,Commercial video production house based in Port Said,young_adults;professionals,Port Said,medium,photography;video_production,brand_clients;social_media,synthetic
+110,Sphinx Creative,digital_marketing,Social media agency based in Cairo,women;young_adults;professionals,Cairo,medium,content_creation;ads,event_planning;photography;brand_clients,synthetic
+111,Nile Kitchen,food_beverage,Catering company based in Giza,families;young_adults,Giza,medium,brand_visibility,influencers;social_media;event_planning,synthetic
+112,Cedar Fit,fitness,Yoga and wellness studio based in Giza,women;men,Giza,small,brand_visibility,apparel;sponsors;influencers,synthetic
+113,Luxor Media,digital_marketing,Social media agency based in Cairo,young_adults;professionals,Cairo,small,branding;content_creation;social_media,brand_clients;photography,synthetic
+114,Luxor Visuals,photography,Commercial video production house based in Tanta,women;professionals,Tanta,medium,video_production;photography,brand_clients;social_media,synthetic
+115,Luxor Lens,photography,Commercial video production house based in Suez,gen_z;young_adults,Suez,small,video_production,brand_clients;social_media,synthetic
+116,Orbit Fest,events,Campus events company based in Cairo,young_adults;students,Cairo,large,venues;brand_visibility,social_media;sponsors;merchandise,synthetic
+117,Delta Foods,food_beverage,Healthy meal prep service based in Cairo,students;young_adults;families,Cairo,medium,venues;catering,shipping;influencers;event_planning,synthetic
+118,Amun Atelier,fashion,Casual clothing brand based in Giza,women;men,Giza,small,brand_visibility;apparel,shipping;printing;photography,synthetic
+119,Karnak Boost,digital_marketing,Performance marketing agency based in Cairo,young_adults;gen_z,Cairo,small,branding;social_media;content_creation;ads,brand_clients;event_planning;photography,synthetic
+120,Zamalek Voices,influencer_marketing,Lifestyle creator agency based in Hurghada,gen_z;women,Hurghada,small,influencers,brand_clients;photography,synthetic
+121,Maadi Nest,coworking,Creative workspace based in Hurghada,young_adults;professionals;students,Hurghada,small,community;venues,event_planning;catering;social_media,synthetic
+122,Aswan Press,printing,Packaging and label printing based in Cairo,young_adults;professionals,Cairo,medium,merchandise;printing,brand_clients;shipping,synthetic
+123,Falcon Growth,digital_marketing,Performance marketing agency based in Alexandria,young_adults;women,Alexandria,small,social_media,brand_clients;photography,synthetic
+124,Luxor Cargo,logistics,Fulfillment and warehousing company based in Cairo,professionals;young_adults,Cairo,small,same_day_delivery;warehousing;shipping,brand_visibility;ecommerce_clients,synthetic
+125,Giza Threads,fashion,Sportswear label based in Alexandria,gen_z;women;young_adults,Alexandria,small,merchandise;apparel;brand_visibility,social_media;shipping;influencers,synthetic
+126,Oasis Gym,fitness,Modern gym based in Cairo,young_adults;professionals,Cairo,small,community,influencers;apparel,synthetic
+127,Nova Graphics,printing,Large-format and signage printing based in Hurghada,professionals;young_adults,Hurghada,small,packaging;merchandise;printing,shipping;brand_clients,synthetic
+128,Giza Collab,influencer_marketing,Micro-influencer network based in Alexandria,women;young_adults,Alexandria,small,social_media;influencers,photography;brand_clients,synthetic
+129,Aswan Growth,digital_marketing,Branding and content studio based in Cairo,professionals;young_adults;gen_z,Cairo,small,social_media;ads;content_creation,event_planning;photography;brand_clients,synthetic
+130,Oasis Fest,events,Campus events company based in Cairo,gen_z;students,Cairo,medium,venues;event_planning,photography;sponsors,synthetic
+131,Amun Bites,food_beverage,Specialty cafe based in Mansoura,students;families,Mansoura,large,venues,influencers;social_media;photography,synthetic
+132,Red Sea Digital,digital_marketing,Social media agency based in Hurghada,gen_z;professionals,Hurghada,small,social_media;ads,brand_clients;photography;event_planning,synthetic
+133,Red Sea Studio,fashion,Casual clothing brand based in Alexandria,men;women;young_adults,Alexandria,medium,merchandise,event_planning;social_media;photography,synthetic
+134,Horus Boost,digital_marketing,Branding and content studio based in Alexandria,gen_z;women,Alexandria,small,ads;social_media;branding,event_planning;photography;brand_clients,synthetic
+135,Spark Lens,photography,Fashion and product photography studio based in Cairo,gen_z;young_adults;professionals,Cairo,small,video_production,social_media;brand_clients,synthetic
+136,Urban House,printing,Large-format and signage printing based in Cairo,professionals;young_adults,Cairo,medium,packaging;printing,shipping;brand_clients,synthetic
+137,Giza Nest,coworking,Coworking space for freelancers based in Cairo,professionals;young_adults;students,Cairo,small,venues;community,social_media;catering,synthetic
+138,Bloom Collab,influencer_marketing,Creator talent management based in Cairo,gen_z;young_adults,Cairo,small,influencers,photography;brand_clients,synthetic
+139,Bloom Fest,events,Brand activation agency based in Giza,families;gen_z,Giza,small,event_planning;brand_visibility;venues;student_reach,merchandise;catering,synthetic
+140,Urban Wear,fashion,Streetwear brand based in Alexandria,women;men;gen_z,Alexandria,small,apparel,photography;event_planning;influencers,synthetic
+141,Golden Active,fitness,Yoga and wellness studio based in Cairo,men;professionals;young_adults,Cairo,medium,brand_visibility;venues;community,social_media;apparel,synthetic
+142,Luxor Studio,photography,Fashion and product photography studio based in Mansoura,young_adults;women,Mansoura,small,video_production;photography,social_media;brand_clients,synthetic
+143,Pharos Gym,fitness,Modern gym based in Assiut,men;women,Assiut,medium,venues,sponsors;influencers,synthetic
+144,Delta Graphics,printing,Large-format and signage printing based in Alexandria,professionals;young_adults,Alexandria,small,merchandise,brand_clients;shipping,synthetic
+145,Red Sea Influence,influencer_marketing,Creator talent management based in Port Said,young_adults;women;gen_z,Port Said,small,brand_visibility,photography;brand_clients,synthetic
+146,Delta Nest,coworking,Creative workspace based in Luxor,students;young_adults,Luxor,small,community,social_media;catering;event_planning,synthetic
+147,Sahara Frames,photography,Commercial video production house based in Cairo,women;young_adults;professionals,Cairo,medium,video_production,social_media;brand_clients,synthetic
+148,Luxor Influence,influencer_marketing,Lifestyle creator agency based in Cairo,women;gen_z,Cairo,large,influencers;brand_visibility,photography;brand_clients,synthetic
+149,Memphis Print,printing,Custom printing for merchandise based in Hurghada,young_adults;professionals,Hurghada,medium,packaging;printing,brand_clients;shipping,synthetic
+150,Nova Express,logistics,Fulfillment and warehousing company based in Alexandria,professionals;families,Alexandria,small,warehousing;same_day_delivery,brand_visibility;ecommerce_clients,synthetic
+151,Luxor Boost,digital_marketing,Branding and content studio based in Giza,women;gen_z;young_adults,Giza,small,ads,brand_clients;photography,synthetic
+152,Nova Reach,influencer_marketing,Lifestyle creator agency based in Alexandria,gen_z;young_adults;women,Alexandria,small,influencers;social_media;brand_visibility,photography;brand_clients,synthetic
+153,Horus Shipping,logistics,Fulfillment and warehousing company based in Cairo,families;young_adults;professionals,Cairo,medium,same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+154,Pyramid Gym,fitness,Yoga and wellness studio based in Cairo,young_adults;women;professionals,Cairo,medium,venues,sponsors;influencers;social_media,synthetic
+155,Red Sea Creators,influencer_marketing,Creator talent management based in Giza,gen_z;young_adults;women,Giza,small,influencers,photography;brand_clients,synthetic
+156,Pyramid Frames,photography,Event photography and video team based in Luxor,women;professionals,Luxor,medium,photography,social_media;brand_clients,synthetic
+157,Aswan Visuals,photography,Fashion and product photography studio based in Cairo,young_adults;women,Cairo,medium,photography;video_production,brand_clients;social_media,synthetic
+158,Delta Hub,coworking,Startup hub and incubator based in Alexandria,professionals;young_adults,Alexandria,small,venues,event_planning;catering;social_media,synthetic
+159,Karnak House,printing,Packaging and label printing based in Suez,young_adults;professionals,Suez,medium,merchandise;printing;packaging,brand_clients;shipping,synthetic
+160,Oasis Events,events,Brand activation agency based in Cairo,gen_z;students;young_adults,Cairo,medium,student_reach;event_planning;venues;brand_visibility,photography;merchandise;sponsors,synthetic
+161,Red Sea Press,printing,Custom printing for merchandise based in Mansoura,professionals;young_adults,Mansoura,medium,printing;packaging;merchandise,brand_clients;shipping,synthetic
+162,Red Sea Atelier,fashion,Casual clothing brand based in Cairo,young_adults;gen_z,Cairo,small,merchandise;brand_visibility,photography;printing,synthetic
+163,Aswan Digital,digital_marketing,Performance marketing agency based in Alexandria,gen_z;young_adults;women,Alexandria,small,ads,event_planning;photography,synthetic
+164,Sahara Athletics,fitness,Yoga and wellness studio based in Cairo,young_adults;men,Cairo,small,community;brand_visibility,apparel;social_media,synthetic
+165,Urban Live,events,Corporate events agency based in Alexandria,gen_z;families;young_adults,Alexandria,small,brand_visibility;student_reach;venues;event_planning,catering;merchandise;social_media,synthetic
+166,Sahara Pack,printing,Large-format and signage printing based in Cairo,young_adults;professionals,Cairo,small,packaging;merchandise,brand_clients;shipping,synthetic
+167,Pharos Visuals,photography,Commercial video production house based in Cairo,women;gen_z,Cairo,medium,video_production,social_media;brand_clients,synthetic
+168,Spark Roasters,food_beverage,Bakery and dessert shop based in Cairo,families;professionals,Cairo,small,venues;catering,photography;influencers;shipping,synthetic
+169,Aswan Pixel,photography,Commercial video production house based in Assiut,young_adults;women;professionals,Assiut,small,video_production,brand_clients;social_media,synthetic
+170,Falcon Boost,digital_marketing,Social media agency based in Cairo,young_adults;women;gen_z,Cairo,small,branding;content_creation;social_media;ads,photography;brand_clients,synthetic
+171,Amun Hub,coworking,Creative workspace based in Cairo,young_adults;students,Cairo,small,community,catering;event_planning;social_media,synthetic
+172,Alex Logistics,logistics,Fulfillment and warehousing company based in Cairo,families;professionals,Cairo,medium,shipping;same_day_delivery;warehousing,brand_visibility;ecommerce_clients,synthetic
+173,Karnak Cargo,logistics,Same-day delivery for online stores based in Alexandria,professionals;families;young_adults,Alexandria,small,warehousing;shipping,ecommerce_clients;brand_visibility,synthetic
+174,Sinai Cafe,food_beverage,Healthy meal prep service based in Port Said,families;students;young_adults,Port Said,small,venues;brand_visibility;catering,photography;event_planning;social_media,synthetic
+175,Cedar Boost,digital_marketing,Branding and content studio based in Alexandria,gen_z;women;professionals,Alexandria,small,content_creation;social_media,photography;brand_clients,synthetic
+176,Sphinx Voices,influencer_marketing,Creator talent management based in Alexandria,women;gen_z;young_adults,Alexandria,medium,brand_visibility;influencers;social_media,photography;brand_clients,synthetic
+177,Alex Active,fitness,CrossFit box based in Alexandria,men;young_adults,Alexandria,small,brand_visibility;community,influencers;social_media;apparel,synthetic
+178,Horus Logistics,logistics,Same-day delivery for online stores based in Alexandria,families;professionals;young_adults,Alexandria,small,warehousing,ecommerce_clients;brand_visibility,synthetic
+179,Golden Nest,coworking,Startup hub and incubator based in Port Said,students;young_adults,Port Said,small,venues;community,event_planning;catering;social_media,synthetic
+180,Cedar Digital,digital_marketing,Social media agency based in Giza,young_adults;women,Giza,small,branding;social_media;content_creation,brand_clients;event_planning,synthetic
+181,Giza House,printing,Large-format and signage printing based in Cairo,young_adults;professionals,Cairo,small,merchandise;printing,shipping;brand_clients,synthetic
+182,Bloom Space,coworking,Creative workspace based in Cairo,professionals;young_adults;students,Cairo,small,community;venues,event_planning;social_media;catering,synthetic
+183,Urban Collab,influencer_marketing,Lifestyle creator agency based in Alexandria,women;young_adults;gen_z,Alexandria,medium,influencers;social_media;brand_visibility,photography;brand_clients,synthetic
+184,Oasis Studio,photography,Event photography and video team based in Giza,gen_z;professionals;young_adults,Giza,small,video_production;photography,brand_clients;social_media,synthetic
+185,Cairo Wear,fashion,Streetwear brand based in Giza,young_adults;women;gen_z,Giza,medium,apparel;brand_visibility,printing;event_planning,synthetic
+186,Pyramid Works,coworking,Creative workspace based in Alexandria,professionals;young_adults,Alexandria,medium,community,social_media;event_planning,synthetic
+187,Lotus Atelier,fashion,Modest fashion label based in Cairo,gen_z;men;young_adults,Cairo,medium,merchandise;apparel,photography;social_media;influencers,synthetic
+188,Urban Cafe,food_beverage,Bakery and dessert shop based in Cairo,young_adults;professionals;students,Cairo,medium,catering;brand_visibility;venues,influencers;shipping,synthetic
+189,Orbit Productions,events,Brand activation agency based in Assiut,gen_z;families,Assiut,small,student_reach,merchandise;catering;sponsors,synthetic
+190,Pharos Events,events,Campus events company based in Cairo,students;gen_z,Cairo,small,student_reach;venues,photography;merchandise,synthetic
+191,Maadi Pixel,photography,Fashion and product photography studio based in Cairo,gen_z;young_adults;women,Cairo,medium,video_production;photography,brand_clients;social_media,synthetic
+192,Falcon Graphics,printing,Large-format and signage printing based in Giza,young_adults;professionals,Giza,small,merchandise;printing;packaging,shipping;brand_clients,synthetic
+193,Nova Influence,influencer_marketing,Micro-influencer network based in Sharm El Sheikh,women;gen_z;young_adults,Sharm El Sheikh,medium,influencers;brand_visibility;social_media,photography;brand_clients,synthetic
+194,Memphis Delivery,logistics,Fulfillment and warehousing company based in Cairo,families;young_adults,Cairo,medium,shipping;same_day_delivery;warehousing,brand_visibility;ecommerce_clients,synthetic
+195,Sahara Growth,digital_marketing,Social media agency based in Mansoura,women;young_adults,Mansoura,small,content_creation,photography;event_planning,synthetic
+196,Giza Creators,influencer_marketing,Creator talent management based in Giza,women;gen_z,Giza,small,brand_visibility,brand_clients;photography,synthetic
+197,Cedar Apparel,fashion,Sportswear label based in Cairo,men;gen_z;women,Cairo,large,merchandise,social_media;event_planning;printing,synthetic
+198,Nova Frames,photography,Fashion and product photography studio based in Cairo,young_adults;gen_z;professionals,Cairo,small,video_production,social_media;brand_clients,synthetic
+199,Alex Hub,coworking,Coworking space for freelancers based in Alexandria,professionals;young_adults;students,Alexandria,medium,community,social_media;catering;event_planning,synthetic
+200,Sahara Creators,influencer_marketing,Micro-influencer network based in Assiut,young_adults;women,Assiut,medium,influencers;social_media;brand_visibility,photography;brand_clients,synthetic
+201,Luxor Productions,events,Concert and festival organizer based in Giza,students;gen_z,Giza,small,student_reach;brand_visibility,merchandise;sponsors;catering,synthetic
+202,Luxor Kitchen,food_beverage,Catering company based in Alexandria,students;young_adults,Alexandria,medium,catering,shipping;photography;social_media,synthetic
+203,Alex Boost,digital_marketing,Social media agency based in Cairo,young_adults;women,Cairo,small,ads,photography;event_planning;brand_clients,synthetic
+204,Aswan Bites,food_beverage,Healthy meal prep service based in Luxor,families;young_adults;professionals,Luxor,medium,catering,photography;event_planning;influencers,synthetic
+205,Sahara Digital,digital_marketing,Performance marketing agency based in Mansoura,gen_z;women;young_adults,Mansoura,small,social_media;ads,event_planning;brand_clients;photography,synthetic
+206,Cairo Express,logistics,Same-day delivery for online stores based in Cairo,families;young_adults,Cairo,medium,same_day_delivery;shipping,ecommerce_clients;brand_visibility,synthetic
+207,Lotus Roasters,food_beverage,Specialty cafe based in Port Said,students;professionals;young_adults,Port Said,small,venues;brand_visibility;catering,influencers;photography,synthetic
+208,Giza Gym,fitness,CrossFit box based in Hurghada,men;young_adults;women,Hurghada,medium,venues;community;brand_visibility,influencers;sponsors;apparel,synthetic
+209,Amun Space,coworking,Creative workspace based in Alexandria,students;professionals,Alexandria,large,community;venues,social_media;catering;event_planning,synthetic
+210,Horus Hub,coworking,Coworking space for freelancers based in Cairo,young_adults;professionals,Cairo,medium,community;venues,event_planning;social_media,synthetic
+211,Pharos Fest,events,Concert and festival organizer based in Port Said,families;young_adults,Port Said,large,venues;event_planning,catering;sponsors;social_media,synthetic
+212,Sinai Creative,digital_marketing,Social media agency based in Cairo,women;gen_z;young_adults,Cairo,small,ads,brand_clients;photography,synthetic
+213,Alex Studio,fashion,Modest fashion label based in Cairo,young_adults;men;gen_z,Cairo,small,merchandise;apparel;brand_visibility,photography;event_planning;influencers,synthetic
+214,Cairo Pack,printing,Custom printing for merchandise based in Cairo,young_adults;professionals,Cairo,medium,merchandise,brand_clients;shipping,synthetic
+215,Red Sea Frames,photography,Commercial video production house based in Cairo,professionals;gen_z,Cairo,small,photography;video_production,brand_clients;social_media,synthetic
+216,Karnak Bites,food_beverage,Healthy meal prep service based in Sharm El Sheikh,families;young_adults,Sharm El Sheikh,small,catering,shipping;photography,synthetic
+217,Delta Roasters,food_beverage,Catering company based in Giza,professionals;young_adults,Giza,medium,brand_visibility;venues,influencers;social_media,synthetic
+218,Zamalek Fit,fitness,Modern gym based in Port Said,young_adults;professionals;women,Port Said,large,community,influencers;sponsors,synthetic
+219,Aswan Cafe,food_beverage,Catering company based in Cairo,professionals;families,Cairo,small,catering;brand_visibility,shipping;social_media,synthetic
+220,Amun Fest,events,Campus events company based in Mansoura,students;gen_z;families,Mansoura,small,venues;event_planning;student_reach;brand_visibility,sponsors;catering;merchandise,synthetic
+221,Cairo Print,printing,Large-format and signage printing based in Cairo,professionals;young_adults,Cairo,medium,packaging;merchandise,shipping;brand_clients,synthetic
+222,Sphinx Influence,influencer_marketing,Lifestyle creator agency based in Cairo,gen_z;women;young_adults,Cairo,small,social_media;influencers,brand_clients;photography,synthetic
+223,Pyramid Bites,food_beverage,Catering company based in Port Said,students;young_adults,Port Said,medium,brand_visibility;venues,influencers;shipping,synthetic
+224,Sphinx Cafe,food_beverage,Healthy meal prep service based in Giza,professionals;students,Giza,large,catering,social_media;event_planning,synthetic
+225,Pyramid Visuals,photography,Commercial video production house based in Cairo,gen_z;women,Cairo,large,photography,social_media;brand_clients,synthetic
+226,Luxor Desk,coworking,Coworking space for freelancers based in Assiut,professionals;young_adults;students,Assiut,small,venues,catering;social_media,synthetic
+227,Orbit Visuals,photography,Event photography and video team based in Alexandria,women;professionals,Alexandria,small,photography;video_production,brand_clients;social_media,synthetic
+228,Nova Shipping,logistics,Same-day delivery for online stores based in Hurghada,professionals;young_adults;families,Hurghada,medium,same_day_delivery;shipping;warehousing,brand_visibility;ecommerce_clients,synthetic
+229,Pharos Boost,digital_marketing,Social media agency based in Alexandria,professionals;gen_z,Alexandria,large,branding;content_creation;ads;social_media,brand_clients;photography,synthetic
+230,Golden Reach,influencer_marketing,Micro-influencer network based in Hurghada,gen_z;young_adults,Hurghada,medium,influencers,brand_clients;photography,synthetic
+231,Pharos Experiences,events,Brand activation agency based in Port Said,gen_z;families,Port Said,small,venues;student_reach;brand_visibility;event_planning,catering;sponsors,synthetic
+232,Delta Space,coworking,Coworking space for freelancers based in Suez,students;professionals,Suez,medium,community;venues,catering;event_planning,synthetic
+233,Memphis Fit,fitness,CrossFit box based in Cairo,men;professionals;women,Cairo,small,community,influencers;apparel;sponsors,synthetic
+234,Luxor Threads,fashion,Casual clothing brand based in Alexandria,gen_z;young_adults;men,Alexandria,small,merchandise;brand_visibility,event_planning;printing;social_media,synthetic
+235,Luxor Gym,fitness,Yoga and wellness studio based in Hurghada,professionals;women;young_adults,Hurghada,medium,community;brand_visibility,influencers;apparel;sponsors,synthetic
+236,Bloom House,printing,Packaging and label printing based in Port Said,young_adults;professionals,Port Said,small,merchandise,shipping;brand_clients,synthetic
+237,Sahara Shipping,logistics,Fulfillment and warehousing company based in Mansoura,young_adults;professionals,Mansoura,medium,warehousing,brand_visibility;ecommerce_clients,synthetic
+238,Giza Growth,digital_marketing,Performance marketing agency based in Alexandria,professionals;gen_z,Alexandria,medium,branding,event_planning;brand_clients,synthetic
+239,Luxor Frames,photography,Fashion and product photography studio based in Giza,women;professionals,Giza,small,photography;video_production,brand_clients;social_media,synthetic
+240,Orbit Media,digital_marketing,Social media agency based in Cairo,professionals;young_adults,Cairo,small,ads;branding,brand_clients;photography,synthetic
+241,Sphinx Visuals,photography,Event photography and video team based in Luxor,young_adults;gen_z,Luxor,small,photography;video_production,brand_clients;social_media,synthetic
+242,Karnak Experiences,events,Concert and festival organizer based in Cairo,students;gen_z;families,Cairo,medium,brand_visibility;venues;student_reach,photography;catering;social_media,synthetic
+243,Golden Media,digital_marketing,Performance marketing agency based in Cairo,young_adults;gen_z,Cairo,medium,ads;content_creation,event_planning;brand_clients,synthetic
+244,Giza Cafe,food_beverage,Bakery and dessert shop based in Cairo,students;families,Cairo,small,catering,influencers;photography,synthetic
+245,Cairo Pixel,photography,Commercial video production house based in Cairo,women;gen_z,Cairo,medium,video_production,brand_clients;social_media,synthetic
+246,Memphis Press,printing,Custom printing for merchandise based in Giza,young_adults;professionals,Giza,medium,printing;merchandise,brand_clients;shipping,synthetic
+247,Delta Pixel,photography,Fashion and product photography studio based in Giza,gen_z;young_adults;professionals,Giza,small,photography,brand_clients;social_media,synthetic
+248,Pyramid Creators,influencer_marketing,Creator talent management based in Hurghada,women;young_adults,Hurghada,small,influencers,brand_clients;photography,synthetic
+249,Amun Digital,digital_marketing,Social media agency based in Cairo,young_adults;women,Cairo,medium,content_creation;ads;branding,photography;event_planning,synthetic
+250,Cairo Active,fitness,Yoga and wellness studio based in Giza,men;women;professionals,Giza,medium,venues;brand_visibility;community,social_media;sponsors,synthetic
+251,Nova Pixel,photography,Commercial video production house based in Giza,women;gen_z;professionals,Giza,medium,photography,social_media;brand_clients,synthetic
+252,Zamalek Lens,photography,Commercial video production house based in Cairo,young_adults;gen_z;professionals,Cairo,large,photography;video_production,social_media;brand_clients,synthetic
+253,Sahara Pixel,photography,Commercial video production house based in Hurghada,young_adults;gen_z,Hurghada,large,video_production;photography,social_media;brand_clients,synthetic
+254,Alex Experiences,events,Corporate events agency based in Cairo,families;gen_z;students,Cairo,small,event_planning;venues;brand_visibility;student_reach,merchandise;sponsors,synthetic
+255,Sphinx Roasters,food_beverage,Specialty cafe based in Cairo,families;professionals,Cairo,small,brand_visibility;venues;catering,event_planning;social_media;influencers,synthetic
+256,Aswan Creative,digital_marketing,Branding and content studio based in Alexandria,professionals;gen_z;women,Alexandria,medium,social_media;ads,event_planning;photography;brand_clients,synthetic
+257,Delta Kitchen,food_beverage,Catering company based in Giza,families;professionals,Giza,small,venues,influencers;social_media,synthetic
+258,Cairo Boost,digital_marketing,Branding and content studio based in Cairo,professionals;young_adults,Cairo,medium,branding;social_media,event_planning;photography,synthetic
+259,Maadi House,printing,Custom printing for merchandise based in Tanta,professionals;young_adults,Tanta,small,merchandise;packaging;printing,brand_clients;shipping,synthetic
+260,Alex Frames,photography,Fashion and product photography studio based in Giza,professionals;gen_z,Giza,medium,video_production;photography,brand_clients;social_media,synthetic
+261,Nova Media,digital_marketing,Branding and content studio based in Sharm El Sheikh,women;professionals,Sharm El Sheikh,small,branding;content_creation;ads,photography;brand_clients;event_planning,synthetic
+262,Sphinx Wear,fashion,Streetwear brand based in Cairo,women;gen_z,Cairo,large,brand_visibility;apparel;merchandise,social_media;shipping;photography,synthetic
+263,Oasis Boost,digital_marketing,Branding and content studio based in Cairo,professionals;gen_z,Cairo,small,social_media;ads;content_creation,event_planning;photography;brand_clients,synthetic
+264,Urban Threads,fashion,Sportswear label based in Cairo,women;men,Cairo,small,apparel;merchandise;brand_visibility,social_media;photography;printing,synthetic
+265,Urban Zone,fitness,Modern gym based in Cairo,women;men;professionals,Cairo,small,community;venues;brand_visibility,social_media;sponsors;apparel,synthetic
+266,Memphis Digital,digital_marketing,Branding and content studio based in Tanta,professionals;women;young_adults,Tanta,small,ads;social_media;content_creation,photography;event_planning,synthetic
+267,Giza Kitchen,food_beverage,Bakery and dessert shop based in Hurghada,families;young_adults;students,Hurghada,large,brand_visibility;venues;catering,shipping;influencers,synthetic
+268,Pearl Fest,events,Corporate events agency based in Assiut,students;young_adults,Assiut,large,student_reach,social_media;catering;sponsors,synthetic
+269,Oasis Collab,influencer_marketing,Creator talent management based in Giza,women;gen_z;young_adults,Giza,medium,social_media,brand_clients;photography,synthetic
+270,Aswan Creators,influencer_marketing,Micro-influencer network based in Alexandria,young_adults;women,Alexandria,medium,brand_visibility,brand_clients;photography,synthetic
+271,Zamalek Threads,fashion,Streetwear brand based in Cairo,young_adults;men,Cairo,small,apparel;brand_visibility;merchandise,influencers;printing;shipping,synthetic
+272,Nile Boost,digital_marketing,Branding and content studio based in Alexandria,gen_z;women,Alexandria,small,content_creation,photography;event_planning,synthetic
+273,Pyramid Pack,printing,Packaging and label printing based in Tanta,young_adults;professionals,Tanta,small,printing;merchandise;packaging,brand_clients;shipping,synthetic
+274,Nile Creative,digital_marketing,Social media agency based in Hurghada,gen_z;professionals,Hurghada,small,social_media;ads;branding;content_creation,photography;brand_clients,synthetic
+275,Memphis Athletics,fitness,Boutique fitness studio based in Cairo,men;women,Cairo,small,brand_visibility;venues,sponsors;influencers;social_media,synthetic
+276,Giza Media,digital_marketing,Social media agency based in Alexandria,women;professionals,Alexandria,small,content_creation;ads,photography;event_planning;brand_clients,synthetic
+277,Sinai Pack,printing,Packaging and label printing based in Port Said,professionals;young_adults,Port Said,small,merchandise,shipping;brand_clients,synthetic
+278,Spark Athletics,fitness,Yoga and wellness studio based in Hurghada,women;professionals;men,Hurghada,small,brand_visibility,apparel;sponsors,synthetic
+279,Lotus Collab,influencer_marketing,Creator talent management based in Mansoura,young_adults;gen_z,Mansoura,medium,brand_visibility;influencers;social_media,brand_clients;photography,synthetic
+280,Pearl Reach,influencer_marketing,Micro-influencer network based in Giza,women;gen_z;young_adults,Giza,small,brand_visibility;influencers;social_media,brand_clients;photography,synthetic
+281,Spark Press,printing,Custom printing for merchandise based in Tanta,professionals;young_adults,Tanta,small,merchandise;printing;packaging,brand_clients;shipping,synthetic
+282,Karnak Logistics,logistics,Same-day delivery for online stores based in Cairo,young_adults;families,Cairo,small,warehousing;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+283,Cairo Creative,digital_marketing,Performance marketing agency based in Alexandria,young_adults;professionals;women,Alexandria,small,content_creation,brand_clients;photography;event_planning,synthetic
+284,Maadi Boost,digital_marketing,Social media agency based in Hurghada,professionals;gen_z,Hurghada,small,ads;social_media;content_creation,photography;brand_clients,synthetic
+285,Amun Experiences,events,Brand activation agency based in Mansoura,families;gen_z;students,Mansoura,medium,event_planning;student_reach;brand_visibility;venues,photography;sponsors,synthetic
+286,Sahara Print,printing,Custom printing for merchandise based in Cairo,professionals;young_adults,Cairo,large,packaging,shipping;brand_clients,synthetic
+287,Oasis Live,events,Corporate events agency based in Alexandria,young_adults;students;families,Alexandria,large,venues,merchandise;photography;sponsors,synthetic
+288,Cedar Studio,fashion,Modest fashion label based in Alexandria,young_adults;men,Alexandria,large,apparel;merchandise;brand_visibility,printing;social_media;photography,synthetic
+289,Giza Lens,photography,Event photography and video team based in Alexandria,professionals;women,Alexandria,small,video_production,social_media;brand_clients,synthetic
+290,Nova Events,events,Brand activation agency based in Cairo,young_adults;gen_z;students,Cairo,small,event_planning,photography;catering;social_media,synthetic
+291,Amun Creative,digital_marketing,Branding and content studio based in Cairo,women;professionals;young_adults,Cairo,large,ads;branding;content_creation;social_media,event_planning;photography;brand_clients,synthetic
+292,Sinai Works,coworking,Startup hub and incubator based in Tanta,students;professionals,Tanta,medium,venues;community,social_media;catering,synthetic
+293,Falcon Creative,digital_marketing,Branding and content studio based in Alexandria,young_adults;professionals,Alexandria,large,social_media,photography;event_planning,synthetic
+294,Pyramid Foods,food_beverage,Catering company based in Cairo,families;professionals;students,Cairo,large,brand_visibility,influencers;event_planning;photography,synthetic
+295,Delta Reach,influencer_marketing,Creator talent management based in Giza,young_adults;gen_z,Giza,medium,influencers;brand_visibility,brand_clients;photography,synthetic
+296,Giza Visuals,photography,Fashion and product photography studio based in Giza,young_adults;professionals,Giza,small,video_production;photography,brand_clients;social_media,synthetic
+297,Sinai Lens,photography,Event photography and video team based in Cairo,young_adults;gen_z,Cairo,small,video_production,social_media;brand_clients,synthetic
+298,Golden Pack,printing,Packaging and label printing based in Luxor,professionals;young_adults,Luxor,small,packaging,brand_clients;shipping,synthetic
+299,Aswan Lens,photography,Event photography and video team based in Mansoura,gen_z;young_adults,Mansoura,small,photography;video_production,social_media;brand_clients,synthetic
+300,Pharos Productions,events,Corporate events agency based in Luxor,young_adults;gen_z;students,Luxor,medium,venues;event_planning,social_media;catering,synthetic
+301,Golden Fit,fitness,Modern gym based in Cairo,young_adults;women;men,Cairo,medium,brand_visibility;community,apparel;social_media;sponsors,synthetic
+302,Pharos Voices,influencer_marketing,Creator talent management based in Cairo,gen_z;women,Cairo,small,influencers;social_media;brand_visibility,photography;brand_clients,synthetic
+303,Zamalek Collab,influencer_marketing,Micro-influencer network based in Alexandria,women;gen_z,Alexandria,small,social_media;influencers;brand_visibility,photography;brand_clients,synthetic
+304,Alex Pack,printing,Packaging and label printing based in Cairo,young_adults;professionals,Cairo,small,packaging;merchandise,brand_clients;shipping,synthetic
+305,Falcon Kitchen,food_beverage,Catering company based in Alexandria,young_adults;families,Alexandria,small,catering,influencers;social_media;shipping,synthetic
+306,Aswan Collab,influencer_marketing,Lifestyle creator agency based in Tanta,young_adults;gen_z;women,Tanta,small,influencers,photography;brand_clients,synthetic
+307,Zamalek Bites,food_beverage,Bakery and dessert shop based in Cairo,families;students;young_adults,Cairo,small,brand_visibility;catering;venues,shipping;photography;influencers,synthetic
+308,Maadi Voices,influencer_marketing,Lifestyle creator agency based in Hurghada,women;gen_z;young_adults,Hurghada,medium,social_media;brand_visibility,brand_clients;photography,synthetic
+309,Karnak Growth,digital_marketing,Performance marketing agency based in Cairo,professionals;young_adults;women,Cairo,medium,branding;ads;social_media,brand_clients;event_planning,synthetic
+310,Spark Experiences,events,Concert and festival organizer based in Luxor,young_adults;families,Luxor,small,student_reach,sponsors;merchandise,synthetic
+311,Golden Creators,influencer_marketing,Creator talent management based in Cairo,gen_z;women,Cairo,small,brand_visibility,photography;brand_clients,synthetic
+312,Nile Fit,fitness,CrossFit box based in Alexandria,men;women;professionals,Alexandria,small,brand_visibility,influencers;apparel,synthetic
+313,Amun House,printing,Large-format and signage printing based in Alexandria,young_adults;professionals,Alexandria,small,packaging,shipping;brand_clients,synthetic
+314,Sahara Works,coworking,Creative workspace based in Cairo,young_adults;students,Cairo,small,community,catering;event_planning;social_media,synthetic
+315,Memphis Space,coworking,Creative workspace based in Port Said,professionals;young_adults;students,Port Said,small,community,event_planning;catering;social_media,synthetic
+316,Orbit Studio,photography,Commercial video production house based in Giza,gen_z;professionals;women,Giza,small,photography,social_media;brand_clients,synthetic
+317,Memphis Cargo,logistics,Fulfillment and warehousing company based in Cairo,families;professionals;young_adults,Cairo,small,shipping;same_day_delivery;warehousing,brand_visibility;ecommerce_clients,synthetic
+318,Urban Logistics,logistics,Same-day delivery for online stores based in Cairo,professionals;families,Cairo,small,warehousing;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+319,Oasis Kitchen,food_beverage,Catering company based in Cairo,professionals;students,Cairo,small,venues;catering,social_media;influencers,synthetic
+320,Lotus Cargo,logistics,Same-day delivery for online stores based in Mansoura,professionals;young_adults,Mansoura,medium,warehousing;shipping,ecommerce_clients;brand_visibility,synthetic
+321,Orbit Shipping,logistics,Same-day delivery for online stores based in Cairo,families;young_adults,Cairo,medium,shipping;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+322,Nile Events,events,Brand activation agency based in Alexandria,students;gen_z,Alexandria,small,event_planning;brand_visibility;venues;student_reach,catering;photography,synthetic
+323,Falcon Creators,influencer_marketing,Micro-influencer network based in Cairo,young_adults;women;gen_z,Cairo,medium,brand_visibility,photography;brand_clients,synthetic
+324,Pearl Hub,coworking,Startup hub and incubator based in Giza,students;young_adults;professionals,Giza,small,community;venues,social_media;event_planning;catering,synthetic
+325,Sahara Voices,influencer_marketing,Lifestyle creator agency based in Cairo,women;gen_z;young_adults,Cairo,medium,brand_visibility,brand_clients;photography,synthetic
+326,Spark Foods,food_beverage,Healthy meal prep service based in Port Said,young_adults;families;professionals,Port Said,small,venues;catering;brand_visibility,event_planning;social_media,synthetic
+327,Lotus Fit,fitness,Modern gym based in Giza,men;women,Giza,small,brand_visibility;community;venues,social_media;apparel;sponsors,synthetic
+328,Nova Wear,fashion,Streetwear brand based in Alexandria,gen_z;young_adults;women,Alexandria,medium,apparel;brand_visibility;merchandise,event_planning;photography,synthetic
+329,Luxor Events,events,Corporate events agency based in Cairo,young_adults;gen_z;students,Cairo,small,student_reach;brand_visibility,social_media;catering,synthetic
+330,Bloom Cargo,logistics,Same-day delivery for online stores based in Hurghada,young_adults;professionals,Hurghada,small,shipping;warehousing;same_day_delivery,brand_visibility;ecommerce_clients,synthetic
+331,Golden Visuals,photography,Event photography and video team based in Port Said,women;professionals,Port Said,medium,video_production;photography,social_media;brand_clients,synthetic
+332,Nile Studio,fashion,Casual clothing brand based in Cairo,women;gen_z,Cairo,small,apparel;brand_visibility,photography;printing,synthetic
+333,Giza Express,logistics,Nationwide shipping for small businesses based in Cairo,families;professionals,Cairo,medium,same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+334,Oasis Creative,digital_marketing,Social media agency based in Port Said,gen_z;women;young_adults,Port Said,small,content_creation,photography;event_planning;brand_clients,synthetic
+335,Urban Fest,events,Brand activation agency based in Assiut,students;families,Assiut,small,brand_visibility;student_reach,photography;sponsors,synthetic
+336,Zamalek Pixel,photography,Fashion and product photography studio based in Alexandria,professionals;women,Alexandria,medium,photography,brand_clients;social_media,synthetic
+337,Urban Print,printing,Packaging and label printing based in Giza,young_adults;professionals,Giza,medium,printing,brand_clients;shipping,synthetic
+338,Orbit Pixel,photography,Commercial video production house based in Cairo,women;young_adults,Cairo,small,video_production;photography,social_media;brand_clients,synthetic
+339,Alex Growth,digital_marketing,Social media agency based in Alexandria,young_adults;professionals;women,Alexandria,medium,social_media;branding;content_creation;ads,event_planning;brand_clients,synthetic
+340,Karnak Foods,food_beverage,Bakery and dessert shop based in Assiut,families;professionals,Assiut,medium,venues;brand_visibility,shipping;social_media,synthetic
+341,Lotus Influence,influencer_marketing,Lifestyle creator agency based in Giza,young_adults;gen_z;women,Giza,small,brand_visibility;influencers;social_media,brand_clients;photography,synthetic
+342,Falcon Fest,events,Brand activation agency based in Cairo,gen_z;young_adults,Cairo,medium,event_planning;student_reach;venues,photography;merchandise;catering,synthetic
+343,Pearl Bites,food_beverage,Specialty cafe based in Giza,young_adults;families,Giza,large,brand_visibility;catering;venues,photography;shipping,synthetic
+344,Urban Media,digital_marketing,Branding and content studio based in Cairo,women;professionals;young_adults,Cairo,small,social_media;content_creation;ads,brand_clients;photography;event_planning,synthetic
+345,Spark Gym,fitness,Yoga and wellness studio based in Cairo,men;young_adults,Cairo,small,community;brand_visibility,social_media;sponsors;apparel,synthetic
+346,Cedar Press,printing,Large-format and signage printing based in Cairo,young_adults;professionals,Cairo,medium,printing;packaging;merchandise,brand_clients;shipping,synthetic
+347,Urban Fit,fitness,Yoga and wellness studio based in Tanta,women;professionals;men,Tanta,small,venues,social_media;sponsors,synthetic
+348,Memphis Pack,printing,Large-format and signage printing based in Alexandria,professionals;young_adults,Alexandria,medium,printing;packaging,shipping;brand_clients,synthetic
+349,Maadi Active,fitness,Boutique fitness studio based in Cairo,young_adults;professionals,Cairo,medium,community,social_media;apparel;sponsors,synthetic
+350,Pyramid Productions,events,Brand activation agency based in Assiut,students;young_adults;gen_z,Assiut,small,student_reach,merchandise;sponsors;catering,synthetic
+351,Zamalek Roasters,food_beverage,Specialty cafe based in Port Said,professionals;families,Port Said,small,brand_visibility;catering,shipping;influencers,synthetic
+352,Pearl Frames,photography,Event photography and video team based in Tanta,women;professionals;gen_z,Tanta,medium,photography,social_media;brand_clients,synthetic
+353,Cairo Influence,influencer_marketing,Creator talent management based in Tanta,women;young_adults,Tanta,small,influencers,brand_clients;photography,synthetic
+354,Pharos Bites,food_beverage,Healthy meal prep service based in Alexandria,students;professionals,Alexandria,medium,venues;catering;brand_visibility,influencers;photography,synthetic
+355,Golden Wear,fashion,Modest fashion label based in Assiut,young_adults;gen_z,Assiut,medium,brand_visibility,event_planning;influencers;printing,synthetic
+356,Cairo Gym,fitness,Modern gym based in Luxor,young_adults;professionals;women,Luxor,medium,venues;community;brand_visibility,influencers;social_media,synthetic
+357,Memphis Pixel,photography,Commercial video production house based in Cairo,women;young_adults;gen_z,Cairo,small,photography;video_production,social_media;brand_clients,synthetic
+358,Delta Cafe,food_beverage,Healthy meal prep service based in Giza,families;professionals,Giza,medium,brand_visibility;catering;venues,event_planning;photography;social_media,synthetic
+359,Giza Boost,digital_marketing,Performance marketing agency based in Port Said,women;young_adults,Port Said,small,content_creation;branding;ads,event_planning;brand_clients,synthetic
+360,Sinai House,printing,Packaging and label printing based in Sharm El Sheikh,young_adults;professionals,Sharm El Sheikh,small,merchandise;packaging;printing,shipping;brand_clients,synthetic
+361,Pearl Zone,fitness,CrossFit box based in Cairo,young_adults;men,Cairo,small,venues;brand_visibility;community,sponsors;social_media;apparel,synthetic
+362,Falcon Influence,influencer_marketing,Micro-influencer network based in Cairo,women;gen_z;young_adults,Cairo,small,social_media;influencers;brand_visibility,photography;brand_clients,synthetic
+363,Oasis Press,printing,Packaging and label printing based in Cairo,young_adults;professionals,Cairo,medium,printing;packaging,shipping;brand_clients,synthetic
+364,Aswan Studio,fashion,Casual clothing brand based in Cairo,gen_z;men;young_adults,Cairo,medium,brand_visibility;apparel,social_media;shipping;photography,synthetic
+365,Bloom Works,coworking,Startup hub and incubator based in Mansoura,professionals;young_adults;students,Mansoura,small,venues;community,event_planning;catering,synthetic
+366,Nova Apparel,fashion,Streetwear brand based in Giza,young_adults;gen_z;men,Giza,large,merchandise;brand_visibility;apparel,photography;shipping,synthetic
+367,Zamalek Active,fitness,Modern gym based in Mansoura,women;young_adults,Mansoura,medium,venues;community;brand_visibility,sponsors;apparel,synthetic
+368,Nile Nest,coworking,Creative workspace based in Tanta,young_adults;professionals,Tanta,small,community;venues,catering;event_planning,synthetic
+369,Pharos Fit,fitness,Modern gym based in Cairo,women;men,Cairo,small,brand_visibility,social_media;sponsors;apparel,synthetic
+370,Memphis Works,coworking,Coworking space for freelancers based in Giza,professionals;young_adults,Giza,large,venues,event_planning;social_media;catering,synthetic
+371,Horus Pixel,photography,Commercial video production house based in Hurghada,gen_z;women;professionals,Hurghada,medium,video_production,brand_clients;social_media,synthetic
+372,Maadi Kitchen,food_beverage,Healthy meal prep service based in Luxor,families;young_adults;students,Luxor,medium,venues;brand_visibility;catering,event_planning;photography;social_media,synthetic
+373,Giza Roasters,food_beverage,Healthy meal prep service based in Giza,families;professionals;students,Giza,small,brand_visibility;catering,photography;event_planning;social_media,synthetic
+374,Sinai Voices,influencer_marketing,Micro-influencer network based in Cairo,women;young_adults,Cairo,small,brand_visibility,photography;brand_clients,synthetic
+375,Bloom Influence,influencer_marketing,Creator talent management based in Cairo,young_adults;women,Cairo,small,social_media;brand_visibility;influencers,brand_clients;photography,synthetic
+376,Pyramid Pixel,photography,Commercial video production house based in Cairo,gen_z;women;young_adults,Cairo,small,photography,brand_clients;social_media,synthetic
+377,Red Sea Voices,influencer_marketing,Lifestyle creator agency based in Alexandria,gen_z;women,Alexandria,small,social_media;brand_visibility;influencers,brand_clients;photography,synthetic
+378,Cedar Athletics,fitness,Modern gym based in Cairo,women;young_adults,Cairo,medium,venues,influencers;apparel;social_media,synthetic
+379,Amun Pixel,photography,Fashion and product photography studio based in Cairo,women;young_adults;professionals,Cairo,medium,video_production;photography,brand_clients;social_media,synthetic
+380,Pyramid Apparel,fashion,Sportswear label based in Cairo,young_adults;gen_z;women,Cairo,medium,brand_visibility;merchandise,influencers;shipping,synthetic
+381,Sphinx Frames,photography,Event photography and video team based in Cairo,professionals;gen_z,Cairo,small,video_production;photography,brand_clients;social_media,synthetic
+382,Maadi Digital,digital_marketing,Branding and content studio based in Cairo,professionals;women;gen_z,Cairo,small,ads,event_planning;brand_clients;photography,synthetic
+383,Delta Pack,printing,Custom printing for merchandise based in Giza,young_adults;professionals,Giza,small,packaging;merchandise,shipping;brand_clients,synthetic
+384,Bloom Studio,fashion,Casual clothing brand based in Mansoura,men;women,Mansoura,small,merchandise,printing;shipping;photography,synthetic
+385,Sahara Nest,coworking,Startup hub and incubator based in Cairo,professionals;young_adults;students,Cairo,medium,venues,social_media;event_planning,synthetic
+386,Pharos Express,logistics,Fulfillment and warehousing company based in Giza,professionals;families,Giza,large,shipping;warehousing;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+387,Lotus Zone,fitness,CrossFit box based in Mansoura,women;young_adults,Mansoura,small,community;brand_visibility,influencers;apparel;sponsors,synthetic
+388,Spark Visuals,photography,Fashion and product photography studio based in Giza,young_adults;women;gen_z,Giza,small,photography;video_production,social_media;brand_clients,synthetic
+389,Pharos Growth,digital_marketing,Performance marketing agency based in Port Said,professionals;women;gen_z,Port Said,medium,content_creation;branding,photography;brand_clients,synthetic
+390,Oasis Apparel,fashion,Streetwear brand based in Cairo,men;young_adults,Cairo,small,brand_visibility;apparel,photography;shipping,synthetic
+391,Memphis Cafe,food_beverage,Specialty cafe based in Mansoura,young_adults;professionals,Mansoura,medium,brand_visibility;catering;venues,shipping;photography,synthetic
+392,Orbit Cargo,logistics,Nationwide shipping for small businesses based in Assiut,young_adults;professionals;families,Assiut,small,warehousing,brand_visibility;ecommerce_clients,synthetic
+393,Delta Growth,digital_marketing,Performance marketing agency based in Luxor,professionals;gen_z,Luxor,small,branding;social_media,brand_clients;event_planning;photography,synthetic
+394,Memphis Events,events,Campus events company based in Assiut,gen_z;families,Assiut,small,student_reach;event_planning;venues,sponsors;social_media,synthetic
+395,Pharos Studio,photography,Event photography and video team based in Mansoura,professionals;women,Mansoura,small,photography,social_media;brand_clients,synthetic
+396,Nova Bites,food_beverage,Bakery and dessert shop based in Cairo,students;families;professionals,Cairo,small,catering;venues,social_media;photography;shipping,synthetic
+397,Pearl Apparel,fashion,Casual clothing brand based in Alexandria,gen_z;women;young_adults,Alexandria,medium,apparel,photography;shipping,synthetic
+398,Maadi Live,events,Campus events company based in Cairo,families;gen_z;students,Cairo,small,event_planning;venues;student_reach,social_media;merchandise,synthetic
+399,Sahara Reach,influencer_marketing,Micro-influencer network based in Cairo,young_adults;gen_z,Cairo,small,social_media,brand_clients;photography,synthetic
+400,Horus Apparel,fashion,Streetwear brand based in Hurghada,young_adults;women;gen_z,Hurghada,medium,apparel,shipping;printing;social_media,synthetic
+401,Falcon Roasters,food_beverage,Healthy meal prep service based in Cairo,young_adults;students;families,Cairo,small,venues,influencers;social_media,synthetic
+402,Aswan Media,digital_marketing,Branding and content studio based in Giza,young_adults;gen_z,Giza,medium,ads;social_media;branding;content_creation,brand_clients;event_planning,synthetic
+403,Bloom Foods,food_beverage,Catering company based in Hurghada,young_adults;students;families,Hurghada,medium,venues;brand_visibility;catering,photography;event_planning,synthetic
+404,Horus Graphics,printing,Custom printing for merchandise based in Alexandria,young_adults;professionals,Alexandria,small,printing,brand_clients;shipping,synthetic
+405,Zamalek Influence,influencer_marketing,Micro-influencer network based in Cairo,gen_z;women,Cairo,small,brand_visibility,brand_clients;photography,synthetic
+406,Lotus Desk,coworking,Creative workspace based in Cairo,professionals;students;young_adults,Cairo,large,venues,catering;event_planning,synthetic
+407,Urban Roasters,food_beverage,Bakery and dessert shop based in Alexandria,young_adults;families;professionals,Alexandria,small,venues,event_planning;social_media,synthetic
+408,Sphinx Studio,photography,Commercial video production house based in Cairo,young_adults;women;professionals,Cairo,small,photography;video_production,brand_clients;social_media,synthetic
+409,Orbit Experiences,events,Corporate events agency based in Sharm El Sheikh,young_adults;gen_z;students,Sharm El Sheikh,small,student_reach,merchandise;photography;social_media,synthetic
+410,Pearl Experiences,events,Corporate events agency based in Alexandria,gen_z;young_adults,Alexandria,medium,venues;brand_visibility;student_reach;event_planning,sponsors;merchandise;catering,synthetic
+411,Karnak Fest,events,Concert and festival organizer based in Luxor,gen_z;families;young_adults,Luxor,medium,student_reach,merchandise;sponsors;photography,synthetic
+412,Aswan Logistics,logistics,Nationwide shipping for small businesses based in Alexandria,families;professionals,Alexandria,small,shipping;same_day_delivery;warehousing,ecommerce_clients;brand_visibility,synthetic
+413,Nile Graphics,printing,Custom printing for merchandise based in Giza,professionals;young_adults,Giza,medium,merchandise;printing;packaging,shipping;brand_clients,synthetic
+414,Amun Works,coworking,Creative workspace based in Alexandria,students;professionals,Alexandria,medium,venues;community,event_planning;catering,synthetic
+415,Zamalek Creative,digital_marketing,Performance marketing agency based in Cairo,gen_z;women,Cairo,medium,ads;branding,event_planning;brand_clients,synthetic
+416,Urban Delivery,logistics,Fulfillment and warehousing company based in Hurghada,young_adults;families,Hurghada,small,same_day_delivery;warehousing,ecommerce_clients;brand_visibility,synthetic
+417,Maadi Creative,digital_marketing,Social media agency based in Giza,women;young_adults;professionals,Giza,medium,ads,brand_clients;event_planning;photography,synthetic
+418,Red Sea Fit,fitness,CrossFit box based in Cairo,professionals;men,Cairo,small,brand_visibility,apparel;social_media,synthetic
+419,Maadi Collab,influencer_marketing,Creator talent management based in Giza,women;gen_z,Giza,small,brand_visibility,photography;brand_clients,synthetic
+420,Spark Creative,digital_marketing,Performance marketing agency based in Suez,women;professionals;gen_z,Suez,medium,ads;branding;social_media,photography;event_planning;brand_clients,synthetic
+421,Giza Athletics,fitness,Boutique fitness studio based in Giza,women;young_adults,Giza,large,brand_visibility;venues;community,sponsors;influencers,synthetic
+422,Sinai Media,digital_marketing,Performance marketing agency based in Giza,young_adults;women,Giza,medium,content_creation;social_media;ads,event_planning;brand_clients;photography,synthetic
+423,Nova Cafe,food_beverage,Catering company based in Giza,professionals;young_adults,Giza,small,brand_visibility;venues;catering,shipping;social_media;photography,synthetic
+424,Urban Cargo,logistics,Same-day delivery for online stores based in Hurghada,professionals;families,Hurghada,small,warehousing,ecommerce_clients;brand_visibility,synthetic
+425,Memphis Wear,fashion,Modest fashion label based in Alexandria,young_adults;gen_z;women,Alexandria,small,merchandise;apparel,social_media;influencers;event_planning,synthetic
+426,Memphis House,printing,Large-format and signage printing based in Luxor,young_adults;professionals,Luxor,medium,packaging;merchandise,brand_clients;shipping,synthetic
+427,Pyramid Media,digital_marketing,Performance marketing agency based in Mansoura,professionals;young_adults;gen_z,Mansoura,medium,branding;social_media;content_creation;ads,photography;event_planning,synthetic
+428,Alex Creators,influencer_marketing,Creator talent management based in Assiut,gen_z;young_adults;women,Assiut,medium,social_media;influencers,brand_clients;photography,synthetic
+429,Oasis Active,fitness,Yoga and wellness studio based in Cairo,women;men,Cairo,small,brand_visibility;community;venues,sponsors;influencers,synthetic
+430,Red Sea Desk,coworking,Creative workspace based in Cairo,young_adults;professionals;students,Cairo,large,venues,catering;social_media,synthetic
+431,Memphis Bites,food_beverage,Catering company based in Alexandria,professionals;families;students,Alexandria,small,brand_visibility;catering;venues,photography;event_planning,synthetic
+432,Pearl Gym,fitness,Modern gym based in Cairo,women;professionals;men,Cairo,small,brand_visibility;venues,social_media;sponsors,synthetic
+433,Golden Press,printing,Packaging and label printing based in Giza,young_adults;professionals,Giza,small,packaging;printing;merchandise,shipping;brand_clients,synthetic
+434,Amun Shipping,logistics,Same-day delivery for online stores based in Assiut,families;young_adults,Assiut,small,same_day_delivery,brand_visibility;ecommerce_clients,synthetic
+435,Cairo Kitchen,food_beverage,Catering company based in Assiut,families;professionals;young_adults,Assiut,small,brand_visibility;venues,shipping;event_planning,synthetic
+436,Karnak Kitchen,food_beverage,Healthy meal prep service based in Suez,families;students,Suez,small,venues,event_planning;photography,synthetic
+437,Golden Cargo,logistics,Same-day delivery for online stores based in Cairo,young_adults;families,Cairo,small,shipping;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+438,Nova Foods,food_beverage,Healthy meal prep service based in Cairo,families;students,Cairo,small,venues;brand_visibility;catering,photography;social_media,synthetic
+439,Sinai Creators,influencer_marketing,Creator talent management based in Cairo,young_adults;gen_z,Cairo,medium,influencers;brand_visibility,brand_clients;photography,synthetic
+440,Bloom Creative,digital_marketing,Branding and content studio based in Cairo,young_adults;professionals,Cairo,large,ads;content_creation;social_media;branding,photography;brand_clients,synthetic
+441,Cairo Delivery,logistics,Nationwide shipping for small businesses based in Cairo,young_adults;families;professionals,Cairo,small,warehousing,brand_visibility;ecommerce_clients,synthetic
+442,Karnak Delivery,logistics,Nationwide shipping for small businesses based in Giza,families;professionals,Giza,large,shipping;same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+443,Luxor Logistics,logistics,Nationwide shipping for small businesses based in Cairo,young_adults;families;professionals,Cairo,small,warehousing,brand_visibility;ecommerce_clients,synthetic
+444,Sinai Experiences,events,Brand activation agency based in Tanta,families;students;young_adults,Tanta,large,venues;student_reach;event_planning,catering;merchandise,synthetic
+445,Karnak Express,logistics,Fulfillment and warehousing company based in Cairo,families;professionals,Cairo,medium,warehousing,ecommerce_clients;brand_visibility,synthetic
+446,Golden Print,printing,Large-format and signage printing based in Alexandria,young_adults;professionals,Alexandria,small,packaging;merchandise,brand_clients;shipping,synthetic
+447,Pearl Lens,photography,Event photography and video team based in Cairo,professionals;women;young_adults,Cairo,small,photography;video_production,brand_clients;social_media,synthetic
+448,Maadi Lens,photography,Event photography and video team based in Alexandria,professionals;gen_z;young_adults,Alexandria,small,video_production;photography,social_media;brand_clients,synthetic
+449,Delta Digital,digital_marketing,Social media agency based in Alexandria,women;professionals;gen_z,Alexandria,medium,branding;social_media;ads,photography;event_planning;brand_clients,synthetic
+450,Karnak Wear,fashion,Streetwear brand based in Alexandria,women;gen_z,Alexandria,small,merchandise,photography;influencers;shipping,synthetic
+451,Luxor Graphics,printing,Large-format and signage printing based in Cairo,professionals;young_adults,Cairo,small,packaging;printing,brand_clients;shipping,synthetic
+452,Red Sea Growth,digital_marketing,Social media agency based in Luxor,gen_z;women;professionals,Luxor,small,content_creation,brand_clients;event_planning;photography,synthetic
+453,Pyramid House,printing,Packaging and label printing based in Port Said,professionals;young_adults,Port Said,medium,packaging;merchandise;printing,brand_clients;shipping,synthetic
+454,Pharos Pixel,photography,Commercial video production house based in Giza,young_adults;gen_z,Giza,medium,video_production,social_media;brand_clients,synthetic
+455,Falcon Reach,influencer_marketing,Lifestyle creator agency based in Suez,young_adults;gen_z,Suez,small,influencers,photography;brand_clients,synthetic
+456,Alex Lens,photography,Event photography and video team based in Alexandria,gen_z;professionals;young_adults,Alexandria,small,video_production,brand_clients;social_media,synthetic
+457,Nile Productions,events,Campus events company based in Port Said,families;students;young_adults,Port Said,small,venues,catering;photography,synthetic
+458,Pharos Threads,fashion,Modest fashion label based in Alexandria,men;gen_z,Alexandria,small,brand_visibility,photography;influencers;event_planning,synthetic
+459,Sphinx Kitchen,food_beverage,Specialty cafe based in Cairo,professionals;students;families,Cairo,small,venues;brand_visibility,influencers;social_media,synthetic
+460,Lotus Athletics,fitness,CrossFit box based in Giza,men;women,Giza,small,community,influencers;apparel;sponsors,synthetic
+461,Pearl Space,coworking,Creative workspace based in Cairo,young_adults;professionals;students,Cairo,medium,venues,social_media;catering;event_planning,synthetic
+462,Pearl Digital,digital_marketing,Social media agency based in Giza,professionals;gen_z;young_adults,Giza,large,content_creation;social_media;branding,brand_clients;event_planning;photography,synthetic
+463,Pearl Boost,digital_marketing,Performance marketing agency based in Tanta,professionals;young_adults,Tanta,medium,branding;social_media;content_creation,event_planning;brand_clients;photography,synthetic
+464,Golden Lens,photography,Fashion and product photography studio based in Alexandria,women;young_adults;professionals,Alexandria,small,video_production;photography,brand_clients;social_media,synthetic
+465,Cedar Reach,influencer_marketing,Lifestyle creator agency based in Alexandria,women;gen_z;young_adults,Alexandria,small,social_media;brand_visibility;influencers,photography;brand_clients,synthetic
+466,Sphinx Active,fitness,Boutique fitness studio based in Luxor,young_adults;women,Luxor,medium,venues;brand_visibility;community,apparel;influencers,synthetic
+467,Delta Active,fitness,CrossFit box based in Alexandria,young_adults;professionals,Alexandria,small,venues;brand_visibility;community,influencers;sponsors;apparel,synthetic
+468,Lotus Experiences,events,Brand activation agency based in Cairo,young_adults;families;gen_z,Cairo,medium,venues;student_reach;event_planning,photography;sponsors;social_media,synthetic
+469,Karnak Nest,coworking,Coworking space for freelancers based in Giza,students;young_adults;professionals,Giza,small,community,social_media;event_planning;catering,synthetic
+470,Urban Pixel,photography,Fashion and product photography studio based in Cairo,young_adults;women,Cairo,large,video_production;photography,social_media;brand_clients,synthetic
+471,Horus Works,coworking,Startup hub and incubator based in Cairo,young_adults;professionals;students,Cairo,small,venues;community,catering;event_planning,synthetic
+472,Maadi Athletics,fitness,Yoga and wellness studio based in Mansoura,women;men;professionals,Mansoura,small,venues;community,social_media;apparel;influencers,synthetic
+473,Lotus Wear,fashion,Modest fashion label based in Cairo,men;young_adults,Cairo,small,brand_visibility;apparel,photography;influencers;event_planning,synthetic
+474,Maadi Creators,influencer_marketing,Micro-influencer network based in Suez,women;gen_z,Suez,small,influencers;brand_visibility,brand_clients;photography,synthetic
+475,Horus Voices,influencer_marketing,Micro-influencer network based in Assiut,young_adults;gen_z;women,Assiut,small,brand_visibility;influencers;social_media,brand_clients;photography,synthetic
+476,Zamalek Athletics,fitness,Modern gym based in Alexandria,young_adults;women;professionals,Alexandria,small,brand_visibility;venues;community,apparel;social_media,synthetic
+477,Urban Apparel,fashion,Sportswear label based in Giza,men;young_adults,Giza,small,apparel;merchandise,social_media;influencers,synthetic
+478,Maadi Visuals,photography,Event photography and video team based in Mansoura,gen_z;professionals,Mansoura,small,photography;video_production,social_media;brand_clients,synthetic
+479,Sinai Nest,coworking,Startup hub and incubator based in Giza,students;professionals;young_adults,Giza,medium,venues,catering;event_planning;social_media,synthetic
+480,Luxor Delivery,logistics,Nationwide shipping for small businesses based in Cairo,families;professionals;young_adults,Cairo,small,same_day_delivery,ecommerce_clients;brand_visibility,synthetic
+481,Sinai Hub,coworking,Coworking space for freelancers based in Alexandria,students;young_adults,Alexandria,small,community;venues,social_media;event_planning;catering,synthetic
+482,Alex Foods,food_beverage,Catering company based in Mansoura,families;students;professionals,Mansoura,small,brand_visibility;venues;catering,photography;event_planning;influencers,synthetic
+483,Cairo Lens,photography,Event photography and video team based in Cairo,professionals;gen_z;women,Cairo,small,video_production;photography,brand_clients;social_media,synthetic
+484,Lotus Apparel,fashion,Modest fashion label based in Port Said,young_adults;men,Port Said,medium,apparel;brand_visibility;merchandise,event_planning;influencers,synthetic
+485,Urban Active,fitness,Yoga and wellness studio based in Luxor,men;women,Luxor,small,brand_visibility;community,apparel;sponsors,synthetic
+486,Orbit Roasters,food_beverage,Catering company based in Sharm El Sheikh,students;young_adults;families,Sharm El Sheikh,small,brand_visibility;venues;catering,photography;event_planning,synthetic
+487,Sinai Frames,photography,Event photography and video team based in Alexandria,professionals;young_adults;women,Alexandria,medium,video_production;photography,brand_clients;social_media,synthetic
+488,Maadi Experiences,events,Corporate events agency based in Giza,families;gen_z;young_adults,Giza,medium,student_reach;brand_visibility;venues;event_planning,social_media;photography,synthetic
+489,Bloom Hub,coworking,Coworking space for freelancers based in Alexandria,professionals;students,Alexandria,medium,community,catering;event_planning;social_media,synthetic
+490,Delta Creators,influencer_marketing,Lifestyle creator agency based in Cairo,young_adults;gen_z;women,Cairo,medium,influencers;brand_visibility;social_media,brand_clients;photography,synthetic
+491,Aswan Kitchen,food_beverage,Bakery and dessert shop based in Giza,students;families;young_adults,Giza,medium,brand_visibility;catering;venues,influencers;event_planning;photography,synthetic
+492,Oasis House,printing,Custom printing for merchandise based in Cairo,professionals;young_adults,Cairo,large,merchandise,shipping;brand_clients,synthetic
+493,Sahara Bites,food_beverage,Healthy meal prep service based in Cairo,young_adults;professionals,Cairo,large,catering,shipping;photography;influencers,synthetic
+494,Pyramid Athletics,fitness,Yoga and wellness studio based in Cairo,professionals;young_adults;men,Cairo,medium,community,influencers;social_media;apparel,synthetic
+495,Zamalek Wear,fashion,Streetwear brand based in Tanta,women;young_adults,Tanta,small,brand_visibility,influencers;photography,synthetic
+496,Delta Zone,fitness,Yoga and wellness studio based in Sharm El Sheikh,women;men;professionals,Sharm El Sheikh,large,community,influencers;social_media,synthetic
+497,Memphis Fest,events,Campus events company based in Alexandria,young_adults;families;gen_z,Alexandria,small,student_reach;brand_visibility;event_planning,photography;sponsors;catering,synthetic
+498,Red Sea Reach,influencer_marketing,Creator talent management based in Cairo,gen_z;young_adults,Cairo,medium,brand_visibility;social_media;influencers,photography;brand_clients,synthetic
+499,Oasis Threads,fashion,Casual clothing brand based in Cairo,gen_z;women,Cairo,large,brand_visibility;apparel,event_planning;social_media;shipping,synthetic
+500,Spark Media,digital_marketing,Branding and content studio based in Mansoura,gen_z;young_adults,Mansoura,small,content_creation;ads,brand_clients;photography,synthetic
