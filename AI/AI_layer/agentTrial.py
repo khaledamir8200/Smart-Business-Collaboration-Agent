@@ -3,11 +3,19 @@ Smart Business Collaboration Agent  (AI layer)
 ==============================================
 What it does:
   1. INTAKE     - turns the user's free-text description into a company profile
-  2. AGENT LOOP - plans -> searches -> scores -> self-checks -> submits ranked partners
+  2. AGENT LOOP - search (Python scoring) -> LLM writes the ranked recommendations
   3. FOLLOW-UP  - the user can ask "why?" or say "only Cairo" and the agent answers / re-runs
 
-V2 changes: scoring weights are a parameter, contact fields exist (never seen by the LLM),
-synonym-aware 'mutual needs', CSV upload registration, goal/budget kept in the profile.
+V4 changes: every API call goes through one lock + a rolling 60s token budget (llm_call);
+  request id in every log line; goal/budget free text kept as goal_note/budget_note;
+  search_companies returns the best 10 overall among the requested industries; compare_pools() quality check.
+
+V3 changes (rate-limit friendly):
+  - search_companies now returns scores + key fields, so the LLM does NOT call score/details tools one by one
+  - agent run = 2 LLM calls (forced search -> forced submit) instead of 30+
+  - clean message history (no 'reasoning' field sent back), reasoning_effort=low
+  - retry waits exactly the time Groq asks for; no retry loop on 429 inside match()
+  - one agent run at a time (semaphore) so parallel requests don't share the 8000 TPM
 
 Setup (PowerShell):
     pip install openai
@@ -15,50 +23,106 @@ Setup (PowerShell):
     $env:LLM_MODEL="openai/gpt-oss-120b"
 Keep companies.csv in the same folder.
 """
+import contextvars
 import csv
 import json
 import os
 import re
+import threading
 import time
+import uuid
 from pathlib import Path
 
 from openai import APIConnectionError, APITimeoutError, OpenAI, RateLimitError
+
 MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
 client = OpenAI(
     base_url=os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1"),
     api_key=os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "not-set",
-    max_retries=0, 
+    max_retries=0,
 )
 
+USAGE = {"calls": 0, "tokens": 0}   # printed at the end so you can see the cost of a run
+AGENT_LOCK = threading.Semaphore(1)  # one agent run at a time (shared TPM limit)
 
-USAGE = {"calls": 0, "tokens": 0}   # printed at the end of agentTrial.py so you can see the cost of a run
+# ---- request id in every log line: lets you see if the SAME request is sent twice ----
+REQ_ID = contextvars.ContextVar("req_id", default="-")
+
+
+def new_request_id():
+    rid = uuid.uuid4().hex[:6]
+    REQ_ID.set(rid)
+    return rid
+
+
+def log(msg):
+    print(f"[{REQ_ID.get()}] {msg}", flush=True)
+
+
+# ---- every API call goes through ONE lock + a rolling 60s token budget (per process) ----
+LLM_LOCK = threading.Lock()
+TPM_BUDGET = int(os.getenv("TPM_BUDGET", "7000"))   # a bit under the real limit (8000 on Groq free tier)
+_WINDOW = []                                         # [(timestamp, tokens)] of calls in the last 60s
+
+
+def _estimate_tokens(kwargs):
+    """Rough size of a call: ~3 chars per token for messages + tools, plus room for the answer."""
+    text = json.dumps(kwargs.get("messages", []), ensure_ascii=False, default=str)
+    text += json.dumps(kwargs.get("tools", []), ensure_ascii=False, default=str)
+    return len(text) // 3 + 1000
+
+
+def _wait_for_budget(est):
+    """Block until the last 60 seconds + this call fit inside TPM_BUDGET. Call while holding LLM_LOCK."""
+    while True:
+        now = time.time()
+        _WINDOW[:] = [(t, n) for t, n in _WINDOW if now - t < 60]
+        if not _WINDOW or sum(n for _, n in _WINDOW) + est <= TPM_BUDGET:
+            return
+        wait = max(_WINDOW[0][0] + 60 - now, 0.5)
+        log(f"[LLM] waiting {wait:.1f}s for token budget")
+        time.sleep(wait)
+
+
+def _retry_after(msg, default):
+    """Read 'Please try again in 13.785s' / '652.5ms' from the error and wait that long."""
+    m = re.search(r"try again in ([\d.]+)\s*(ms|s)", msg)
+    if not m:
+        return default
+    v = float(m.group(1))
+    return (v / 1000 if m.group(2) == "ms" else v) + 0.5
 
 
 def llm_call(**kwargs):
-    """Call the LLM and print one progress line per call. Retries on 'too many requests' (not when the
-    DAILY token limit is used up) and on timeouts / network errors."""
+    """Call the LLM and print one progress line per call. Retries on 429 (not when the DAILY token
+    limit is used up) and on timeouts / network errors."""
     for attempt in range(4):
-        t0 = time.time()
         try:
-            resp = client.chat.completions.create(model=MODEL, **kwargs)
-            u = getattr(resp, "usage", None)
-            used = getattr(u, "total_tokens", 0) or 0
-            USAGE["calls"] += 1
-            USAGE["tokens"] += used
-            print(f"[LLM] call {USAGE['calls']}: {time.time() - t0:.1f}s, {used} tokens "
-                  f"(total so far {USAGE['tokens']})", flush=True)
+            with LLM_LOCK:                      # one API call at a time, inside the token budget
+                _wait_for_budget(_estimate_tokens(kwargs))
+                t0 = time.time()
+                resp = client.chat.completions.create(model=MODEL, **kwargs)
+                u = getattr(resp, "usage", None)
+                used = getattr(u, "total_tokens", 0) or 0
+                _WINDOW.append((time.time(), used))
+                USAGE["calls"] += 1
+                USAGE["tokens"] += used
+            log(f"[LLM] call {USAGE['calls']}: {time.time() - t0:.1f}s, {used} tokens "
+                f"(total so far {USAGE['tokens']})")
             return resp
-        except RateLimitError as e:
+        except RateLimitError as e:             # the sleep below happens OUTSIDE the lock
             msg = str(e)
-            print(f"[LLM] RATE LIMIT (attempt {attempt + 1}/4): {msg[:300]}", flush=True)
+            log(f"[LLM] RATE LIMIT (attempt {attempt + 1}/4): {msg[:300]}")
             if attempt == 3 or "(TPD)" in msg or "per day" in msg.lower():
                 raise
-            time.sleep(15 * (attempt + 1))
+            time.sleep(_retry_after(msg, 15 * (attempt + 1)))
         except (APITimeoutError, APIConnectionError) as e:
-            print(f"[LLM] timeout / network problem (attempt {attempt + 1}/4): {repr(e)[:150]}", flush=True)
+            log(f"[LLM] timeout / network problem (attempt {attempt + 1}/4): {repr(e)[:150]}")
             if attempt == 3:
                 raise
             time.sleep(3)
+
+
 # ---------------------------------------------------------------
 # 1. DATA + SCORING (plain Python - no AI, fully explainable)
 # ---------------------------------------------------------------
@@ -92,9 +156,10 @@ def load_companies(path=None):
         rows = list(csv.DictReader(f))
     for r in rows:
         r.setdefault("source", "sample")
-        for k in (r.get("email"),) and ("email", "phone", "website"):
+        for k in ("email", "phone", "website"):
             r[k] = (r.get(k) or "").strip()
     return rows
+
 
 def contact_of(c):
     """Contact details exactly as stored. None = 'Not in our data'. Never shown to the LLM."""
@@ -272,8 +337,13 @@ def clean_profile(p, base=None):
             out[k] = ";".join(t for t in _norm_tokens(p[k]) if t in vocab)
     for k, allowed in (("goal", {"reach", "sales", "events", "credibility"}),
                        ("budget", {"low", "medium", "high"})):
-        if str(p.get(k) or "").lower() in allowed:
-            out[k] = str(p[k]).lower()
+        v = str(p.get(k) or "").strip()
+        if not v:
+            continue
+        if v.lower() in allowed:
+            out[k] = v.lower()
+        else:                       # free text ("10000 EGP", "find marketing partners") is kept for the agent
+            out[k + "_note"] = v[:200]
     if str(out.get("size", "")).lower() not in {"small", "medium", "large"}:
         out["size"] = "small"
     else:
@@ -288,7 +358,8 @@ def llm_json(system, user, max_tokens=1500):
     for _ in range(2):
         resp = llm_call(messages=[{"role": "system", "content": system},
                                   {"role": "user", "content": user}],
-                        max_tokens=max_tokens, temperature=0.2)
+                        max_tokens=max_tokens, temperature=0.2,
+                        extra_body={"reasoning_effort": "low"})
         m = re.search(r"\{.*\}", resp.choices[0].message.content or "", re.S)
         if m:
             try:
@@ -321,22 +392,18 @@ def extract_profile(text):
 
 # ---------------------------------------------------------------
 # 3. TOOLS the agent can use
+#    Only 2 tools now: search (Python does the scoring) and submit.
+#    The search result already contains the score + key fields, so the LLM never has to
+#    call score/details one company at a time.
 # ---------------------------------------------------------------
 TOOLS = [
     {"name": "search_companies",
-     "description": "Search the database for partners in the given industries. Returns the 6 "
-                    "most relevant companies per industry (already ordered best-first).",
+     "description": "Search the database for partners in the given industries. Returns the best "
+                    "candidates (max 10) already scored by code (0-100) and ordered best-first, with "
+                    "their key details.",
      "input_schema": {"type": "object",
                       "properties": {"industries": {"type": "array", "items": {"type": "string"}}},
                       "required": ["industries"]}},
-    {"name": "score_match",
-     "description": "Compute the compatibility score (0-100) with a breakdown for one candidate.",
-     "input_schema": {"type": "object", "properties": {"company_id": {"type": "string"}},
-                      "required": ["company_id"]}},
-    {"name": "get_company_details",
-     "description": "Get the full profile of a candidate (use before writing outreach).",
-     "input_schema": {"type": "object", "properties": {"company_id": {"type": "string"}},
-                      "required": ["company_id"]}},
     {"name": "submit_recommendations",
      "description": "FINAL STEP. Submit the ranked recommendations. Call once.",
      "input_schema": {"type": "object", "properties": {
@@ -356,50 +423,54 @@ OPENAI_TOOLS = [{"type": "function", "function": {"name": t["name"], "descriptio
 
 def execute_tool(name, args, me):
     if name == "search_companies":
-        wanted = {i.lower() for i in args.get("industries", [])}
-        out = []
-        for ind in wanted:   # best 6 per industry, ranked in code
-            for _, _, c in ranked_candidates(me, industries={ind}, limit=6):
-                out.append({"id": c["id"], "name": c["name"], "industry": c["industry"], "city": c["city"]})
-        return out
-    if name == "score_match":
-        other = BY_ID.get(str(args.get("company_id")))
-        if not other:
-            return {"error": "unknown company_id"}
-        total, bd = score_pair(me, other)
-        return {"company_id": other["id"], "score": total, "breakdown": bd}
-    if name == "get_company_details":
-        c = BY_ID.get(str(args.get("company_id")))
-        return {k: c[k] for k in ("id", "name", "industry", "description", "target_audience",
-                                  "city", "size", "offers", "looking_for")} if c else {"error": "unknown company_id"}
+        wanted = {str(i).lower() for i in args.get("industries", [])}
+        # best 10 overall among the requested industries (no per-industry cap), case-insensitive
+        pool = [(s, c) for s, _, c in ranked_candidates(me) if c["industry"].lower() in wanted]
+        # LLM may pass an industry that doesn't exist -> fall back to the best overall
+        if not pool:
+            pool = [(s, c) for s, _, c in ranked_candidates(me, limit=10)]
+        return [{"id": c["id"], "name": c["name"], "industry": c["industry"], "city": c["city"],
+                 "score": s, "offers": c["offers"], "looking_for": c["looking_for"],
+                 "description": (c["description"] or "")[:120]}
+                for s, c in pool[:10]]
     return {"error": f"unknown tool {name}"}
 
 
 SYSTEM = f"""You are a business partnership agent. Find the best collaboration partners for a company.
 Available industries: {INDUSTRIES}
 
-Work in this order:
-1. PLAN: decide which partner industries would help most.
-2. SEARCH: call search_companies (one call may list several industries). You MUST cover EVERY item
-   in the company's looking_for list with at least one relevant industry.
-3. SCORE: call score_match for every promising candidate (at least 6).
-4. SELF-CHECK: drop weak (score under 50) or irrelevant candidates. If fewer than 5 good ones
-   remain, search other industries.
-5. DETAILS: call get_company_details for your final 5 (request them together in one step).
-6. SUBMIT: call submit_recommendations ONCE with exactly 5 recommendations (fewer only if
-   fewer than 5 candidates are good). For each: a specific reason (max 2 sentences, real facts
-   from both profiles), exactly 3 practical collaboration ideas, and a first outreach message
-   (max 60 words).
+Workflow:
+1. SEARCH: call search_companies once with all relevant partner industries. The results already
+   include a compatibility score computed by code, plus each company's key details.
+2. SUBMIT: call submit_recommendations once with the best 5 candidates (prefer higher scores,
+   but skip a candidate if it is clearly irrelevant to the user's request).
 
 Rules:
-- Never use placeholders like [Name]. Address the message to the candidate company by its name
-  and sign it with the user's company name.
-- Never invent facts. Use only data returned by tools.
-- Write plan_summary, reasons, ideas and messages in the same language as the user's original request.
-- Follow any extra user instructions you are given."""
+- Never invent company facts; use only the data returned by search_companies.
+- Each recommendation must include a specific reason, exactly 3 practical collaboration ideas,
+  and a first outreach message of at most 60 words.
+- Never use placeholders like [Name]. Address the candidate by company name and sign with the user's company name.
+- Use the same language as the user's original request.
+- Follow extra user instructions.
+"""
 
 
-def run_agent(me, user_text="", extra="", max_steps=20):
+def _clean(msg):
+    """Keep only what the API needs. msg.model_dump() also carries the model's 'reasoning', which
+    would be re-sent (and re-billed) on every call."""
+    d = {"role": "assistant", "content": msg.content or ""}
+    if msg.tool_calls:
+        d["tool_calls"] = [{"id": c.id, "type": "function",
+                            "function": {"name": c.function.name, "arguments": c.function.arguments}}
+                           for c in msg.tool_calls]
+    return d
+
+
+def _force(name):
+    return {"type": "function", "function": {"name": name}}
+
+
+def run_agent(me, user_text="", extra="", max_steps=4):
     content = "Company profile:\n" + json.dumps(me, ensure_ascii=False)
     if user_text:
         content += "\n\nUser's original request:\n" + user_text
@@ -407,23 +478,33 @@ def run_agent(me, user_text="", extra="", max_steps=20):
         content += "\n\nExtra instructions from the user (must follow):\n" + extra
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]
     trace, result = [], None   # trace = what the agent did (shown in the UI)
+    searched = False
 
-    for _ in range(max_steps):
-        resp = llm_call(messages=messages, tools=OPENAI_TOOLS, tool_choice="auto",
-                        max_tokens=4000, temperature=0.3)
+    for step in range(max_steps):
+        # step 1 -> must search, afterwards -> must submit (2 LLM calls per run)
+        choice = _force("submit_recommendations") if searched else _force("search_companies")
+        resp = llm_call(messages=messages, tools=OPENAI_TOOLS, tool_choice=choice,
+                        max_tokens=3000, temperature=0.3,
+                        extra_body={"reasoning_effort": "low"})
         msg = resp.choices[0].message
-        messages.append(msg.model_dump(exclude_none=True))
+        tool_names = [call.function.name for call in (msg.tool_calls or [])]
+        log(f"[AGENT] Step {step + 1}: {tool_names or 'No tools'}")
+        messages.append(_clean(msg))
         if msg.content and msg.content.strip():
             trace.append({"type": "thought", "text": msg.content.strip()})
         if not msg.tool_calls:
             break
         for call in msg.tool_calls:
             name = call.function.name
-            args = json.loads(call.function.arguments or "{}")
+            try:
+                args = json.loads(call.function.arguments or "{}")
+            except json.JSONDecodeError:
+                args = {}
             trace.append({"type": "tool_call", "tool": name, "input": args})
             if name == "submit_recommendations":
                 result, out = args, "Submitted."
             else:
+                searched = True
                 out = json.dumps(execute_tool(name, args, me), ensure_ascii=False)
             messages.append({"role": "tool", "tool_call_id": call.id, "content": out})
         if result:
@@ -464,17 +545,20 @@ def fallback_result(me, top_n=5):
 
 
 def match(me, user_text="", extra=""):
-    """Run the agent (2 attempts). Falls back to pure scoring if the LLM fails."""
-    for attempt in range(2):
+    """Run the agent once (one run at a time). Falls back to pure scoring if the LLM fails
+    or the rate limit is hit - a second attempt would only burn more tokens."""
+    with AGENT_LOCK:
         try:
             out = run_agent(me, user_text, extra)
             if out["result"]:
                 result = finalize(me, out["result"])
                 if result["recommendations"]:
                     return {"status": "ok", "trace": out["trace"], "result": result}
-            print(f"Agent attempt {attempt + 1}: no usable result. Last trace items:", out["trace"][-3:])
+            log(f"Agent: no usable result. Last trace items: {out['trace'][-3:]}")
+        except RateLimitError:
+            log("Agent: rate limit, using fallback.")
         except Exception as e:
-            print(f"Agent attempt {attempt + 1} failed:", repr(e)[:300])
+            log(f"Agent failed: {repr(e)[:300]}")
     return {"status": "fallback", "trace": [], "result": fallback_result(me)}
 
 
@@ -510,6 +594,9 @@ def chat_state(state, message, hints=None):
     """One chat turn. `state` comes from your database (or new_state()) and is updated IN PLACE;
     save it again after the call. hints (optional): {'goal','budget','city'} from the Onboard form."""
     s = state
+    if REQ_ID.get() == "-":          # the backend can call new_request_id() itself at the endpoint start
+        new_request_id()
+    log(f"[CHAT] new message: {message[:80]!r}")
     if hints:
         s["hints"] = {k: v for k, v in hints.items() if v}
     s["msgs"].append({"role": "user", "content": message})
@@ -546,10 +633,13 @@ def _follow_up(s, message):
     me = s["profile"]
     top = [{"id": c["id"], "name": c["name"], "industry": c["industry"], "city": c["city"],
             "score": sc, "breakdown": bd} for sc, bd, c in ranked_candidates(me, limit=12)]
-    mentioned = [{"name": c["name"], "industry": c["industry"], "city": c["city"],
-                  "offers": c["offers"], "looking_for": c["looking_for"],
-                  "score": score_pair(me, c)[0], "breakdown": score_pair(me, c)[1]}
-                 for c in COMPANIES if c["name"].lower() in message.lower()]
+    mentioned = []
+    for c in COMPANIES:
+        if c["name"].lower() in message.lower():
+            sc, bd = score_pair(me, c)   # computed once per company
+            mentioned.append({"name": c["name"], "industry": c["industry"], "city": c["city"],
+                              "offers": c["offers"], "looking_for": c["looking_for"],
+                              "score": sc, "breakdown": bd})
     ctx = {"profile": me, "score_maxima": get_weights(),
            "current_recommendations": [{"rank": r["rank"], "name": r["name"], "score": r["score"]}
                                        for r in (s["result"] or {}).get("recommendations", [])],
@@ -570,6 +660,22 @@ def _follow_up(s, message):
 
 
 # ---------------------------------------------------------------
+# 5b. QUALITY CHECK: does the industry filter lose good candidates?
+#     python -c "import agentTrial as a; print(a.compare_pools({'industry':'fashion','city':'Cairo','size':'small','target_audience':'gen_z','offers':'','looking_for':'photography'}, ['events','fitness']))"
+# ---------------------------------------------------------------
+def compare_pools(me, industries, n=10):
+    """Top-n over the whole database vs top-n inside the chosen industries."""
+    me = clean_profile(me)
+    wanted = {i.lower() for i in industries}
+    overall = ranked_candidates(me, limit=n)
+    filtered = [r for r in ranked_candidates(me) if r[2]["industry"].lower() in wanted][:n]
+    a, b = {r[2]["id"] for r in overall}, {r[2]["id"] for r in filtered}
+    return {"overlap": f"{len(a & b)} of {n}",
+            "missed_by_filter": [(r[2]["name"], r[2]["industry"], r[0]) for r in overall if r[2]["id"] not in b]}
+
+
+
+# ---------------------------------------------------------------
 # 6. QUICK TEST:  python agentTrial.py
 # ---------------------------------------------------------------
 if __name__ == "__main__":
@@ -581,5 +687,5 @@ if __name__ == "__main__":
     for r in (out["result"] or {}).get("recommendations", []):
         print(f"  #{r['rank']} {r['name']} - {r['score']}")
     out = chat("test", "Why is the first one ranked first?")
-    print("\nFollow-up:", out["reply"]),
+    print("\nFollow-up:", out["reply"])
     print("LLM usage this run:", USAGE)

@@ -8,4 +8,7 @@ public class CollaborationSearchRequest
 
     [Required, StringLength(1000, MinimumLength = 3)]
     public string Message { get; set; } = string.Empty;
-}
+    public string? Goal { get; set; }
+    public string? Budget { get; set; }
+    public string? City { get; set; }
+}   
