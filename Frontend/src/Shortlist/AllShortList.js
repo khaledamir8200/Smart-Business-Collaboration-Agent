@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { calculateScore } from "../Data/mockData";
 
@@ -7,10 +6,11 @@ import ShortlistHeader from "./ShortlistHeader";
 import PartnerList from "./PartnerList";
 
 function AllShortlist({
-  partners,
-  weights,
-  setSelectedPartner,
-  setActivePage
+    partners,
+    weights,
+    aiResponse,
+    setSelectedPartner,
+    setActivePage
 }) {
   const [saved, setSaved] = useState([]);
   const [dismissed, setDismissed] = useState([]);
@@ -26,7 +26,7 @@ function AllShortlist({
     setSelectedPartner(partner);
     setActivePage("brief");
   };
-
+  
   const handleSave = (partnerId) => {
     setSaved((prev) =>
       [...new Set([...prev, partnerId])]
@@ -39,7 +39,6 @@ function AllShortlist({
 
   return (
     <div className="grid side">
-
       <AgentRefinement />
 
       <div className="stack">
@@ -53,7 +52,7 @@ function AllShortlist({
           onSave={handleSave}
           onDismiss={handleDismiss}
         />
-
+            
       </div>
     </div>
   );

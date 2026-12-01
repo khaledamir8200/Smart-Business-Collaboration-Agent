@@ -52,7 +52,7 @@ function AllBrief({
         <PartnerBenefits partner={partner} />
 
         <StartPlan />
-
+        
       </div>
 
       <div className="stack">

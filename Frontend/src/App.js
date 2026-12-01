@@ -1,4 +1,4 @@
-
+import { findPartners } from "./Data/agentService";
 import React, { useState } from "react";
 import "./App.css";
 
@@ -36,26 +36,51 @@ function App() {
 
   const [loading, setLoading] = useState(false);
 
-  const handleFindPartners = () => {
-    setLoading(true);
-    setActivePage("discover");
+  const [aiResponse, setAiResponse] = useState(null);
+  const [sessionId] = useState(() => crypto.randomUUID());
+  const [error, setError] = useState("");
 
-    // Temporary mock discovery.
-    // Replace this with the real AI agent API call later.
-    setTimeout(() => {
-      setLoading(false);
-    }, 1200);
-  };
+    const handleFindPartners = async () => {
+        setLoading(true);
+        setError("");
+        setAiResponse(null);
+        setActivePage("discover");
 
-  const updatePartnerStatus = (id, status) => {
-    setPartners(prev =>
-      prev.map(partner =>
-        partner.id === id
-          ? { ...partner, status }
-          : partner
-      )
-    );
-  };
+        try {
+            const result = await findPartners(businessData, sessionId);
+
+            setAiResponse(result);
+        } catch (err) {
+            setError(err.message || "Something went wrong.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const updatePartnerStatus = (id, status) => {
+        setPartners(prev =>
+            prev.map(partner =>
+                String(partner.id) === String(id)
+                    ? { ...partner, status }
+                    : partner
+            )
+        );
+
+        setAiResponse(prev => {
+            if (!prev || !Array.isArray(prev.recommendations)) {
+                return prev;
+            }
+
+            return {
+                ...prev,
+                recommendations: prev.recommendations.map(partner =>
+                    String(partner.company_id ?? partner.id) === String(id)
+                        ? { ...partner, status }
+                        : partner
+                )
+            };
+        });
+    };
 
   const renderPage = () => {
     switch (activePage) {
@@ -68,23 +93,27 @@ function App() {
           />
         );
 
-      case "discover":
-        return (
-          <AllDiscover
-            businessData={businessData}
-            onViewResults={() => setActivePage("shortlist")}
-          />
-        );
+        case "discover":
+            return (
+                <AllDiscover
+                    businessData={businessData}
+                    aiResponse={aiResponse}
+                    sessionId={sessionId}
+                    error={error}
+                    onViewResults={() => setActivePage("shortlist")}
+                />
+            );
 
-      case "shortlist":
-        return (
-          <AllShortlist
-            partners={partners}
-            weights={weights}
-            setSelectedPartner={setSelectedPartner}
-            setActivePage={setActivePage}
-          />
-        );
+        case "shortlist":
+            return (
+                <AllShortlist
+                    partners={partners}
+                    weights={weights}
+                    aiResponse={aiResponse}
+                    setSelectedPartner={setSelectedPartner}
+                    setActivePage={setActivePage}
+                />
+            );
 
       case "brief":
         return (
@@ -113,13 +142,21 @@ function App() {
           />
         );
 
-      case "track":
-        return (
-          <AllTrack
-            partners={partners}
-            updatePartnerStatus={updatePartnerStatus}
-          />
-        );
+        case "track":
+            return (
+                <AllTrack
+                    partners={[
+                        ...partners,
+                        ...(aiResponse?.recommendations || [])
+                            .filter(p => p.status)
+                            .map(p => ({
+                                ...p,
+                                id: p.company_id ?? p.id
+                            }))
+                    ]}
+                    updatePartnerStatus={updatePartnerStatus}
+                />
+            );
 
       case "settings":
         return (

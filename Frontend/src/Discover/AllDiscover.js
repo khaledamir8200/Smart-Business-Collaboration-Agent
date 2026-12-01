@@ -1,3 +1,5 @@
+import React, { useEffect, useState } from "react";
+import { refinePartners } from "../Data/agentService";
 
 import React, { useState } from "react";
 
@@ -24,10 +26,49 @@ function AllDiscover({ businessData, onViewResults }) {
     setConversation((prev) => [
       ...prev,
       { sender: "me", text: message }
+      
     ]);
 
-    setMessage("");
-  };
+    // Display the AI response received from App.js.
+    useEffect(() => {
+        if (!aiResponse) return;
+
+        if (aiResponse.reply) {
+            setConversation(prev => [
+                ...prev,
+                {
+                    sender: "ai",
+                    text: aiResponse.reply
+                }
+            ]);
+        }
+
+        if (Array.isArray(aiResponse.recommendations)) {
+            setRecommendations(aiResponse.recommendations);
+        } else {
+            setRecommendations([]);
+        }
+    }, [aiResponse]);
+
+    const sendMessage = async () => {
+        const trimmedMessage = message.trim();
+
+        if (!trimmedMessage || sending) return;
+
+        setConversation(prev => [
+            ...prev,
+            {
+                sender: "me",
+                text: trimmedMessage
+            }
+        ]);
+
+        setMessage("");
+        setSending(true);
+        setLocalError("");
+
+        try {
+            const result = await refinePartners(trimmedMessage, sessionId);
 
   return (
     <div className="page-grid side-layout">
@@ -41,6 +82,7 @@ function AllDiscover({ businessData, onViewResults }) {
       <AgentActivity onViewResults={onViewResults} />
     </div>
   );
+            
 }
 
 export default AllDiscover;

@@ -75,28 +75,4 @@ public class BusinessesController : ControllerBase
 
         return NoContent();
     }
-
-    [HttpPost("search")]
-    public async Task<IActionResult> SearchBusinesses(
-    [FromBody] BusinessSearchRequest request,
-    CancellationToken cancellationToken)
-    {
-        if (string.IsNullOrWhiteSpace(request.Industry) &&
-            string.IsNullOrWhiteSpace(request.City) &&
-            string.IsNullOrWhiteSpace(request.Country))
-        {
-            return BadRequest(new
-            {
-                message = "At least one search criterion is required."
-            });
-        }
-
-        var results = await _businessRepository.SearchAsync(
-            request.Industry,
-            request.City,
-            request.Country,
-            cancellationToken);
-
-        return Ok(results);
-    }
 }
