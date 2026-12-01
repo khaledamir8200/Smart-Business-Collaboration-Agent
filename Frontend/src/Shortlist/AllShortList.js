@@ -9,7 +9,10 @@ function AllShortlist({
   weights,
   aiResponse,
   setSelectedPartner,
-  setActivePage
+  setActivePage,
+  conversation,
+  sending,
+  onSendMessage
 }) {
   const [saved, setSaved] = useState([]);
   const [dismissed, setDismissed] = useState([]);
@@ -87,7 +90,11 @@ function AllShortlist({
 
   return (
     <div className="grid side">
-      <AgentRefinement />
+      <AgentRefinement
+  	conversation={conversation}
+ 	sending={sending}
+  	onSendMessage={onSendMessage}
+	/>
 
       <div className="stack">
         <ShortlistHeader />

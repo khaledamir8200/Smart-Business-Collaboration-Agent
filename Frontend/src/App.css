@@ -2,17 +2,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --blue: #05668D;
-  --teal: #028090;
-  --green: #00A896;
-  --mint: #02C39A;
-  --cream: #F0F3BD;
-  --ink: #04324a;
-  --glass: rgba(255,255,255,.14);
-  --glass2: rgba(255,255,255,.24);
-  --line: rgba(255,255,255,.34);
-  --txt: #fff;
-  --mut: rgba(255,255,255,.72);
+  --blue: #172554;
+  --teal: #2563EB;
+  --green: #0F766E;
+  --mint: #14B8A6;
+  --cream: #DBEAFE;
+  --ink: #0F172A;
+  --glass: rgba(255,255,255,.88);
+  --glass2: rgba(255,255,255,.96);
+  --line: rgba(15,23,42,.12);
+  --txt: #0F172A;
+  --mut: #64748B;
   --r: 22px;
 }
 
@@ -25,7 +25,7 @@ body {
   font-family: 'Manrope', sans-serif;
   color: var(--txt);
   min-height: 100vh;
-  background: var(--blue);
+  background: #F8FAFC;
   overflow-x: hidden;
 }
 
@@ -52,9 +52,9 @@ button {
   overflow: hidden;
   background: linear-gradient(
     135deg,
-    #05668D 0%,
-    #028090 55%,
-    #00A896 100%
+    #F8FAFC 0%,
+    #EFF6FF 55%,
+    #F0FDFA 100%
   );
 }
 
@@ -62,7 +62,7 @@ button {
   position: absolute;
   border-radius: 50%;
   filter: blur(70px);
-  opacity: .75;
+  opacity: .35;
 }
 
 .bg i:nth-child(1) {
@@ -76,7 +76,7 @@ button {
 .bg i:nth-child(2) {
   width: 340px;
   height: 340px;
-  background: var(--cream);
+  background: #BFDBFE;
   bottom: -100px;
   left: 20%;
   opacity: .4;
@@ -85,7 +85,7 @@ button {
 .bg i:nth-child(3) {
   width: 300px;
   height: 300px;
-  background: var(--blue);
+  background: #99F6E4;
   top: 35%;
   left: -80px;
 }
@@ -96,8 +96,8 @@ button {
   border-radius: var(--r);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: 0 10px 36px rgba(2,40,60,.22),
-              inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 10px 36px rgba(15,23,42,.07),
+              inset 0 1px 0 rgba(255,255,255,.9);
   padding: 20px;
 }
 
@@ -141,7 +141,7 @@ h1 {
 h2 {
   font-size: 15px;
   font-weight: 700;
-  color: var(--cream);
+  color: #1D4ED8;
 }
 
 p, .muted {
@@ -186,7 +186,7 @@ p, .muted {
 .tab, .chip, .btn {
   border: 1px solid var(--line);
   color: var(--txt);
-  background: rgba(255,255,255,.1);
+  background: rgba(255,255,255,.72);
   transition: .15s;
 }
 
@@ -219,7 +219,7 @@ p, .muted {
 .chip.on {
   background: var(--cream);
   color: var(--ink);
-  border-color: var(--cream);
+  border-color: #1D4ED8;
 }
 
 .btn {
@@ -232,14 +232,14 @@ p, .muted {
 .btn.pri {
   background: var(--cream);
   color: var(--ink);
-  border-color: var(--cream);
+  border-color: #1D4ED8;
   box-shadow: 0 6px 18px rgba(240,243,189,.3);
 }
 
 .btn.mint {
-  background: var(--mint);
-  border-color: var(--mint);
-  color: var(--ink);
+  background: #14B8A6;
+  border-color: #14B8A6;
+  color: #042F2E;
 }
 
 .btn:hover, .chip:hover {
@@ -251,19 +251,19 @@ p, .muted {
   padding: 13px 15px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(255,255,255,.12);
-  color: white;
+  background: #FFFFFF;
+  color: #0F172A;
   font-size: 14px;
   outline: none;
 }
 
 .field::placeholder {
-  color: rgba(255,255,255,.55);
+  color: #94A3B8;
 }
 
 .field option {
-  background: var(--blue);
-  color: white;
+  background: #FFFFFF;
+  color: #0F172A;
 }
 
 textarea.field {
@@ -306,7 +306,7 @@ textarea.field {
   align-items: flex-start;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(255,255,255,.18);
+  border-bottom: 1px solid rgba(15,23,42,.10);
   font-size: 14px;
 }
 
@@ -332,7 +332,7 @@ textarea.field {
 .meter {
   height: 8px;
   border-radius: 9px;
-  background: rgba(255,255,255,.2);
+  background: rgba(15,23,42,.08);
   overflow: hidden;
   margin-top: 8px;
 }
@@ -363,13 +363,13 @@ textarea.field {
   border-radius: 99px;
   font-size: 12px;
   font-weight: 700;
-  background: rgba(2,195,154,.3);
+  background: rgba(20,184,166,.12);
   border: 1px solid var(--mint);
 }
 
 .badge.warn {
-  background: rgba(240,243,189,.25);
-  border-color: var(--cream);
+  background: rgba(245,158,11,.12);
+  border-color: #1D4ED8;
 }
 
 .note {
@@ -419,7 +419,7 @@ textarea.field {
   align-items: center;
   padding: 10px 0;
   font-size: 14px;
-  border-bottom: 1px solid rgba(255,255,255,.15);
+  border-bottom: 1px solid rgba(15,23,42,.10);
 }
 
 .dot {
@@ -461,11 +461,13 @@ textarea.field {
 
 .bubble.me {
   align-self: flex-end;
-  background: var(--glass2);
+  background: rgba(255,255,255,.96);
 }
 
 .bubble.ai {
   align-self: flex-start;
+  background: #FFFFFF;
+  color: #0F172A;
   border: 1px solid var(--line);
 }
 
@@ -492,7 +494,7 @@ textarea.field {
 
 input[type=range] {
   width: 100%;
-  accent-color: var(--cream);
+  accent-color: #1D4ED8;
   cursor: pointer;
 }
 
@@ -512,10 +514,10 @@ input[type=range] {
   height: 45%;
   border: 1.5px dashed var(--cream);
   border-radius: 0 0 16px 0;
-  background: rgba(240,243,189,.1);
+  background: rgba(219,234,254,.45);
   font-size: 12px;
   padding: 6px 10px;
-  color: var(--cream);
+  color: #1D4ED8;
 }
 
 .matrix-point {
@@ -579,7 +581,7 @@ input[type=range] {
 .card {
   padding: 12px;
   border-radius: 14px;
-  background: var(--glass2);
+  background: rgba(255,255,255,.96);
   border: 1px solid var(--line);
   margin-top: 12px;
   font-size: 14px;
@@ -605,7 +607,7 @@ input[type=range] {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cream);
+  outline: 2px solid #2563EB;
   outline-offset: 2px;
 }
 

@@ -1,87 +1,65 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Conversation from "./Conversation";
 import AgentActivity from "./AgentActivity";
 
 function AllDiscover({
-  businessData,
-  onViewResults,
-  aiResponse,
-  onSendMessage,
-  sending,
-  error
+    businessData,
+    onViewResults,
+    conversation,
+    setConversation,
+    onSendMessage,
+    sending,
+    error,
+    agentCompleted
 }) {
-  const [message, setMessage] = useState("");
+    const [message, setMessage] = useState("");
 
-  const [conversation, setConversation] = useState([
-    {
-      sender: "me",
-      text:
-        businessData?.description ||
-        "Looking for potential partners."
-    },
-    {
-      sender: "ai",
-      text:
-        "Planning partner discovery based on your business requirements."
-    }
-  ]);
+    // Send a message to the AI.
+    const sendMessage = async () => {
+        const trimmedMessage = message.trim();
 
-  // Display responses received from the AI through App.js.
-  useEffect(() => {
-    if (!aiResponse) return;
+        if (!trimmedMessage || sending) return;
 
-    if (aiResponse.reply) {
-      setConversation((prev) => [
-        ...prev,
-        {
-          sender: "ai",
-          text: aiResponse.reply
+        // Add the user's message to the shared conversation.
+        setConversation((prev) => [
+            ...prev,
+            {
+                sender: "me",
+                text: trimmedMessage
+            }
+        ]);
+
+        setMessage("");
+
+        if (typeof onSendMessage === "function") {
+            await onSendMessage(trimmedMessage);
         }
-      ]);
-    }
-  }, [aiResponse]);
+    };
 
-  // Send a message to the AI.
-  const sendMessage = async () => {
-    const trimmedMessage = message.trim();
+    return (
+        <div className="page-grid side-layout">
+            <div>
+                <Conversation
+                    conversation={conversation}
+                    message={message}
+                    setMessage={setMessage}
+                    onSendMessage={sendMessage}
+                />
 
-    if (!trimmedMessage || sending) return;
+                {error && (
+                    <p role="alert" className="error-message">
+                        {error}
+                    </p>
+                )}
+            </div>
 
-    setConversation((prev) => [
-      ...prev,
-      {
-        sender: "me",
-        text: trimmedMessage
-      }
-    ]);
-
-    setMessage("");
-
-    if (typeof onSendMessage === "function") {
-      await onSendMessage(trimmedMessage);
-    }
-  };
-
-  return (
-    <div className="page-grid side-layout">
-      <div>
-        <Conversation
-          conversation={conversation}
-          message={message}
-          setMessage={setMessage}
-          onSendMessage={sendMessage}
-        />
-
-        {error && (
-          <p role="alert" className="error-message">
-            {error}
-          </p>
-        )}
-      </div>
-
-      <AgentActivity onViewResults={onViewResults} />
-    </div>
-  );
+            <AgentActivity
+                onViewResults={onViewResults}
+                isLoading={sending}
+                isComplete={agentCompleted}
+            />
+        </div>
+    );
 }
 
 export default AllDiscover;

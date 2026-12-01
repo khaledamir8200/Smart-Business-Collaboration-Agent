@@ -4,22 +4,49 @@ const API_URL =
 const SEARCH_URL = `${API_URL}/api/Collaboration/search`;
 
 async function sendToAgent(message, sessionId) {
-    const response = await fetch(SEARCH_URL, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            sessionId,
-            message
-        })
-    });
+    let response;
 
-    const data = await response.json();
+    try {
+        response = await fetch(SEARCH_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                sessionId,
+                message
+            })
+        });
+    } catch (error) {
+        throw new Error(
+            "Unable to connect to the backend. Check that the API is running and the network or CORS settings allow the request."
+        );
+    }
+
+    const responseText = await response.text();
+
+    let data = null;
+
+    if (responseText.trim()) {
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            data = null;
+        }
+    }
 
     if (!response.ok) {
+        const errorMessage =
+            data?.message ||
+            data?.error ||
+            `The server returned an error (HTTP ${response.status}).`;
+
+        throw new Error(errorMessage);
+    }
+
+    if (data === null) {
         throw new Error(
-            data.message || "Unable to communicate with the AI agent."
+            "The backend returned an empty response or invalid JSON."
         );
     }
 
