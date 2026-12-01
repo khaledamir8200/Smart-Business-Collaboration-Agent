@@ -1,5 +1,5 @@
-import { findPartners } from "./Data/agentService";
 import React, { useState } from "react";
+import { findPartners, refinePartners } from "./Data/agentService";
 import "./App.css";
 
 import Navbar from "./Components/Navbar";
@@ -35,52 +35,71 @@ function App() {
   });
 
   const [loading, setLoading] = useState(false);
-
   const [aiResponse, setAiResponse] = useState(null);
   const [sessionId] = useState(() => crypto.randomUUID());
   const [error, setError] = useState("");
 
-    const handleFindPartners = async () => {
-        setLoading(true);
-        setError("");
-        setAiResponse(null);
-        setActivePage("discover");
+  // Initial partner discovery.
+  const handleFindPartners = async () => {
+    setLoading(true);
+    setError("");
+    setAiResponse(null);
+    setActivePage("discover");
 
-        try {
-            const result = await findPartners(businessData, sessionId);
+    try {
+      const result = await findPartners(businessData, sessionId);
 
-            setAiResponse(result);
-        } catch (err) {
-            setError(err.message || "Something went wrong.");
-        } finally {
-            setLoading(false);
-        }
-    };
+      setAiResponse(result);
+    } catch (err) {
+      setError(err.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    const updatePartnerStatus = (id, status) => {
-        setPartners(prev =>
-            prev.map(partner =>
-                String(partner.id) === String(id)
-                    ? { ...partner, status }
-                    : partner
-            )
-        );
+  // Send a follow-up message to refine partner discovery.
+  const handleRefinePartners = async (message) => {
+    setLoading(true);
+    setError("");
 
-        setAiResponse(prev => {
-            if (!prev || !Array.isArray(prev.recommendations)) {
-                return prev;
-            }
+    try {
+      const result = await refinePartners(message, sessionId);
 
-            return {
-                ...prev,
-                recommendations: prev.recommendations.map(partner =>
-                    String(partner.company_id ?? partner.id) === String(id)
-                        ? { ...partner, status }
-                        : partner
-                )
-            };
-        });
-    };
+      setAiResponse(result);
+    } catch (err) {
+      setError(
+        err.message || "Unable to communicate with the AI agent."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Update the status of a selected partner.
+  const updatePartnerStatus = (id, status) => {
+    setPartners((prev) =>
+      prev.map((partner) =>
+        String(partner.id) === String(id)
+          ? { ...partner, status }
+          : partner
+      )
+    );
+
+    setAiResponse((prev) => {
+      if (!prev || !Array.isArray(prev.recommendations)) {
+        return prev;
+      }
+
+      return {
+        ...prev,
+        recommendations: prev.recommendations.map((partner) =>
+          String(partner.company_id ?? partner.id) === String(id)
+            ? { ...partner, status }
+            : partner
+        )
+      };
+    });
+  };
 
   const renderPage = () => {
     switch (activePage) {
@@ -93,27 +112,29 @@ function App() {
           />
         );
 
-        case "discover":
-            return (
-                <AllDiscover
-                    businessData={businessData}
-                    aiResponse={aiResponse}
-                    sessionId={sessionId}
-                    error={error}
-                    onViewResults={() => setActivePage("shortlist")}
-                />
-            );
+      case "discover":
+        return (
+          <AllDiscover
+            businessData={businessData}
+            aiResponse={aiResponse}
+            sessionId={sessionId}
+            error={error}
+            sending={loading}
+            onSendMessage={handleRefinePartners}
+            onViewResults={() => setActivePage("shortlist")}
+          />
+        );
 
-        case "shortlist":
-            return (
-                <AllShortlist
-                    partners={partners}
-                    weights={weights}
-                    aiResponse={aiResponse}
-                    setSelectedPartner={setSelectedPartner}
-                    setActivePage={setActivePage}
-                />
-            );
+      case "shortlist":
+        return (
+          <AllShortlist
+            partners={partners}
+            weights={weights}
+            aiResponse={aiResponse}
+            setSelectedPartner={setSelectedPartner}
+            setActivePage={setActivePage}
+          />
+        );
 
       case "brief":
         return (
@@ -142,21 +163,21 @@ function App() {
           />
         );
 
-        case "track":
-            return (
-                <AllTrack
-                    partners={[
-                        ...partners,
-                        ...(aiResponse?.recommendations || [])
-                            .filter(p => p.status)
-                            .map(p => ({
-                                ...p,
-                                id: p.company_id ?? p.id
-                            }))
-                    ]}
-                    updatePartnerStatus={updatePartnerStatus}
-                />
-            );
+      case "track":
+        return (
+          <AllTrack
+            partners={[
+              ...partners,
+              ...(aiResponse?.recommendations || [])
+                .filter((partner) => partner.status)
+                .map((partner) => ({
+                  ...partner,
+                  id: partner.company_id ?? partner.id
+                }))
+            ]}
+            updatePartnerStatus={updatePartnerStatus}
+          />
+        );
 
       case "settings":
         return (
@@ -167,11 +188,13 @@ function App() {
         );
 
       default:
-        return <AllOnboard
-          businessData={businessData}
-          setBusinessData={setBusinessData}
-          onFindPartners={handleFindPartners}
-        />;
+        return (
+          <AllOnboard
+            businessData={businessData}
+            setBusinessData={setBusinessData}
+            onFindPartners={handleFindPartners}
+          />
+        );
     }
   };
 

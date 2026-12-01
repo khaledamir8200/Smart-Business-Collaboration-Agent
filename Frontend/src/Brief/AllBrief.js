@@ -31,8 +31,10 @@ function AllBrief({
     );
   }
 
-  const score = calculateScore(partner, weights);
-
+    const score =
+        typeof partner.score === "number"
+            ? partner.score
+            : calculateScore(partner, weights);
   return (
     <div className="page-grid brief-layout">
 

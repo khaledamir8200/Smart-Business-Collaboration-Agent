@@ -1,88 +1,87 @@
 import React, { useEffect, useState } from "react";
-import { refinePartners } from "../Data/agentService";
-
-import React, { useState } from "react";
-
 import Conversation from "./Conversation";
 import AgentActivity from "./AgentActivity";
 
-function AllDiscover({ businessData, onViewResults }) {
+function AllDiscover({
+  businessData,
+  onViewResults,
+  aiResponse,
+  onSendMessage,
+  sending,
+  error
+}) {
   const [message, setMessage] = useState("");
 
   const [conversation, setConversation] = useState([
     {
       sender: "me",
-      text: businessData.description || "Looking for potential partners."
+      text:
+        businessData?.description ||
+        "Looking for potential partners."
     },
     {
       sender: "ai",
-      text: "Planning partner discovery based on your business requirements."
+      text:
+        "Planning partner discovery based on your business requirements."
     }
   ]);
 
-  const sendMessage = () => {
-    if (!message.trim()) return;
+  // Display responses received from the AI through App.js.
+  useEffect(() => {
+    if (!aiResponse) return;
+
+    if (aiResponse.reply) {
+      setConversation((prev) => [
+        ...prev,
+        {
+          sender: "ai",
+          text: aiResponse.reply
+        }
+      ]);
+    }
+  }, [aiResponse]);
+
+  // Send a message to the AI.
+  const sendMessage = async () => {
+    const trimmedMessage = message.trim();
+
+    if (!trimmedMessage || sending) return;
 
     setConversation((prev) => [
       ...prev,
-      { sender: "me", text: message }
-      
+      {
+        sender: "me",
+        text: trimmedMessage
+      }
     ]);
 
-    // Display the AI response received from App.js.
-    useEffect(() => {
-        if (!aiResponse) return;
+    setMessage("");
 
-        if (aiResponse.reply) {
-            setConversation(prev => [
-                ...prev,
-                {
-                    sender: "ai",
-                    text: aiResponse.reply
-                }
-            ]);
-        }
-
-        if (Array.isArray(aiResponse.recommendations)) {
-            setRecommendations(aiResponse.recommendations);
-        } else {
-            setRecommendations([]);
-        }
-    }, [aiResponse]);
-
-    const sendMessage = async () => {
-        const trimmedMessage = message.trim();
-
-        if (!trimmedMessage || sending) return;
-
-        setConversation(prev => [
-            ...prev,
-            {
-                sender: "me",
-                text: trimmedMessage
-            }
-        ]);
-
-        setMessage("");
-        setSending(true);
-        setLocalError("");
-
-        try {
-            const result = await refinePartners(trimmedMessage, sessionId);
+    if (typeof onSendMessage === "function") {
+      await onSendMessage(trimmedMessage);
+    }
+  };
 
   return (
     <div className="page-grid side-layout">
-      <Conversation
-        conversation={conversation}
-        message={message}
-        setMessage={setMessage}
-        onSendMessage={sendMessage}
-      />
+      <div>
+        <Conversation
+          conversation={conversation}
+          message={message}
+          setMessage={setMessage}
+          onSendMessage={sendMessage}
+        />
+
+        {error && (
+          <p role="alert" className="error-message">
+            {error}
+          </p>
+        )}
+      </div>
 
       <AgentActivity onViewResults={onViewResults} />
     </div>
   );
-            
 }
 
 export default AllDiscover;
