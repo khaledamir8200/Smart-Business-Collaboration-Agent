@@ -1,7 +1,13 @@
-import React, { useState } from "react";
+
+import React from "react";
+
+import BusinessDescription from "./BusinessDescription";
+import WebsiteAndUpload from "./WebsiteAndUpload";
+import GoalSelector from "./GoalSelector";
+import BudgetSelector from "./BudgetSelector";
+import BusinessSummary from "./BusinessSummary";
 
 function AllOnboard({ onFindPartners, businessData, setBusinessData }) {
-  const [csvFile, setCsvFile] = useState(null);
 
   const updateField = (field, value) => {
     setBusinessData((prev) => ({
@@ -21,69 +27,28 @@ function AllOnboard({ onFindPartners, businessData, setBusinessData }) {
 
   return (
     <section className="page-grid two-columns">
-      <div className="glass stack">
-        <div>
-          <h1>Tell us about your business</h1>
-          <p>Write in English or Arabic. The agent works out the rest.</p>
-        </div>
 
-        <textarea
-          className="field"
-          placeholder="e.g. I run a small streetwear brand in Cairo launching a summer collection."
-          value={businessData.description}
-          onChange={(e) => updateField("description", e.target.value)}
+      <div className="glass stack">
+
+        <BusinessDescription
+          description={businessData.description}
+          updateField={updateField}
         />
 
-        <div className="row upload-row">
-          <input
-            className="field"
-            placeholder="Website link (optional)"
-            value={businessData.website}
-            onChange={(e) => updateField("website", e.target.value)}
-          />
+        <WebsiteAndUpload
+          website={businessData.website}
+          updateField={updateField}
+        />
 
-          <label className="btn upload-btn">
-            Upload CSV
-            <input
-              type="file"
-              accept=".csv"
-              hidden
-              onChange={(e) => setCsvFile(e.target.files[0] || null)}
-            />
-          </label>
-        </div>
+        <GoalSelector
+          selectedGoal={businessData.goal}
+          updateField={updateField}
+        />
 
-        {csvFile && <p className="file-name">{csvFile.name}</p>}
-
-        <div className="stack small-gap">
-          <h2>Main goal</h2>
-          <div className="row">
-            {["Reach", "Sales", "Events", "Credibility"].map((goal) => (
-              <button
-                key={goal}
-                className={`chip ${businessData.goal === goal ? "on" : ""}`}
-                onClick={() => updateField("goal", goal)}
-              >
-                {goal}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="stack small-gap">
-          <h2>Budget</h2>
-          <div className="row">
-            {["Low", "Medium", "High"].map((budget) => (
-              <button
-                key={budget}
-                className={`chip ${businessData.budget === budget ? "on" : ""}`}
-                onClick={() => updateField("budget", budget)}
-              >
-                {budget}
-              </button>
-            ))}
-          </div>
-        </div>
+        <BudgetSelector
+          selectedBudget={businessData.budget}
+          updateField={updateField}
+        />
 
         <input
           className="field"
@@ -95,43 +60,11 @@ function AllOnboard({ onFindPartners, businessData, setBusinessData }) {
         <button className="btn pri" onClick={handleSubmit}>
           Find partners
         </button>
+
       </div>
 
-      <div className="glass stack">
-        <h2>What I understood</h2>
+      <BusinessSummary businessData={businessData} />
 
-        <div className="details">
-          <div className="kv">
-            <span>Business description</span>
-            <span>{businessData.description || "Not provided"}</span>
-          </div>
-
-          <div className="kv">
-            <span>Main goal</span>
-            <span>{businessData.goal}</span>
-          </div>
-
-          <div className="kv">
-            <span>Budget</span>
-            <span>{businessData.budget}</span>
-          </div>
-
-          <div className="kv">
-            <span>Preferred cities</span>
-            <span>{businessData.cities || "Any"}</span>
-          </div>
-
-          <div className="kv">
-            <span>Website</span>
-            <span>{businessData.website || "Not provided"}</span>
-          </div>
-        </div>
-
-        <div className="glass note notee">
-          The AI agent will analyze your description and extract your business
-          details. It can ask a follow-up question if necessary.
-        </div>
-      </div>
     </section>
   );
 }
