@@ -1,53 +1,44 @@
+const API_URL =
+    process.env.REACT_APP_API_URL || "http://localhost:5284";
 
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:8000";
+const SEARCH_URL = `${API_URL}/api/Collaboration/search`;
 
-export const findPartners = async (businessData) => {
-  const response = await fetch(`${API_URL}/partners`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(businessData)
-  });
+async function sendToAgent(message, sessionId) {
+    const response = await fetch(SEARCH_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            sessionId,
+            message
+        })
+    });
 
-  if (!response.ok) {
-    throw new Error("Unable to find partners");
-  }
+    const data = await response.json();
 
-  return response.json();
-};
+    if (!response.ok) {
+        throw new Error(
+            data.message || "Unable to communicate with the AI agent."
+        );
+    }
 
-export const refinePartners = async (message, currentResults) => {
-  const response = await fetch(`${API_URL}/partners/refine`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      message,
-      currentResults
-    })
-  });
+    return data;
+}
 
-  if (!response.ok) {
-    throw new Error("Unable to refine partners");
-  }
+export async function findPartners(businessData, sessionId) {
+    const message = [
+        "Analyze my business and find suitable collaboration partners.",
+        `Business description: ${businessData.description}`,
+        `Website: ${businessData.website || "Not provided"}`,
+        `Main goal: ${businessData.goal}`,
+        `Budget: ${businessData.budget}`,
+        `Preferred cities: ${businessData.cities || "Any"}`
+    ].join("\n");
 
-  return response.json();
-};
+    return sendToAgent(message, sessionId);
+}
 
-export const generateOutreach = async (partner, preferences) => {
-  const response = await fetch(`${API_URL}/outreach`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({ partner, preferences })
-  });
-
-  if (!response.ok) {
-    throw new Error("Unable to generate outreach");
-  }
-
-  return response.json();
-};
+export async function refinePartners(message, sessionId) {
+    return sendToAgent(message, sessionId);
+}

@@ -1,25 +1,38 @@
-
 import React, { useState } from "react";
 import { calculateScore } from "../Data/mockData";
 
 function AllShortlist({
-  partners,
-  weights,
-  setSelectedPartner,
-  setActivePage
+    partners,
+    weights,
+    aiResponse,
+    setSelectedPartner,
+    setActivePage
 }) {
-  const [saved, setSaved] = useState([]);
-  const [dismissed, setDismissed] = useState([]);
+    const [saved, setSaved] = useState([]);
+    const [dismissed, setDismissed] = useState([]);
 
-  // Keep the original HTML order and display the first three partners.
-  const results = partners
-    .filter(p => !dismissed.includes(p.id))
-    .map(p => ({
-      ...p,
-      score: calculateScore(p, weights)
-    }));
+    const aiPartners = Array.isArray(aiResponse?.recommendations)
+        ? aiResponse.recommendations.map((partner, index) => ({
+            ...partner,
+            id: partner.company_id ?? partner.id ?? index,
+            description: partner.reason || "No description available.",
+            youGain: partner.collaboration_ideas?.[0] || "Explore collaboration opportunities.",
+            theyGain: partner.collaboration_ideas?.[1] || "Explore mutual business benefits."
+        }))
+        : [];
 
-  const displayedPartners = results.slice(0, 3);
+    const sourcePartners = aiPartners.length > 0 ? aiPartners : partners;
+
+    const results = sourcePartners
+        .filter(partner => !dismissed.includes(partner.id))
+        .map(partner => ({
+            ...partner,
+            score: aiPartners.length > 0
+                ? Number(partner.score ?? 0)
+                : calculateScore(partner, weights)
+        }));
+
+    const displayedPartners = results.slice(0, 3);
 
   return (
     <div className="grid side">
@@ -30,14 +43,6 @@ function AllShortlist({
         style={{ minHeight: "600px" }}
       >
         <h2>Refine with the agent</h2>
-
-        <div className="bubble me">
-          Only partners in Giza
-        </div>
-
-        <div className="bubble ai">
-          Updated. Showing Giza-based partners first.
-        </div>
 
         <div
           className="stack"
@@ -90,13 +95,19 @@ function AllShortlist({
                     {index + 1}
                   </span>
 
-                  <div>
-                    <b>{partner.name}</b>
+                          <div>
+                              <b>{partner.name}</b>
 
-                    <p>
-                      {partner.industry} · {partner.city} · {partner.size}
-                    </p>
-                  </div>
+                              <p>
+                                  {partner.industry
+                                      ? partner.industry.replaceAll("_", " ")
+                                          .replace(/\b\w/g, char => char.toUpperCase())
+                                      : "Industry unavailable"}
+                                  {" · "}
+                                  {partner.city || "City unavailable"}
+                                  {partner.size && ` · ${partner.size}`}
+                              </p>
+                          </div>
                 </div>
 
                 <div style={{ textAlign: "right" }}>
