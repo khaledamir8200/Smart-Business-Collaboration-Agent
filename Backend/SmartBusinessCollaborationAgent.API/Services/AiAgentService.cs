@@ -68,4 +68,45 @@ public class AiAgentService
             throw;
         }
     }
+
+    public async Task<JsonElement> GenerateBriefAsync(
+    string sessionId,
+    string partnerId,
+    string language = "en",
+    CancellationToken cancellationToken = default)
+    {
+        using var response = await _httpClient.PostAsJsonAsync(
+            "brief",
+            new
+            {
+                session_id = sessionId,
+                partner_id = partnerId,
+                language
+            },
+            cancellationToken
+        );
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorBody = await response.Content.ReadAsStringAsync(
+                cancellationToken
+            );
+
+            _logger.LogError(
+                "AI brief service returned HTTP {StatusCode}. Response: {Response}",
+                (int)response.StatusCode,
+                errorBody
+            );
+
+            throw new HttpRequestException(
+                $"AI brief service returned HTTP {(int)response.StatusCode}."
+            );
+        }
+
+        var result = await response.Content.ReadFromJsonAsync<JsonElement>(
+            cancellationToken: cancellationToken
+        );
+
+        return result;
+    }
 }

@@ -93,14 +93,66 @@ export const criteria = [
 ];
 
 export const calculateScore = (partner, weights) => {
-  const totalWeight = weights.reduce((sum, value) => sum + value, 0);
+    if (!partner) return 0;
 
-  if (totalWeight === 0) return 0;
+    if (!Array.isArray(weights) || weights.length === 0) {
+        return Number(partner.score) || 0;
+    }
 
-  const score = partner.scores.reduce(
-    (sum, value, index) => sum + value * weights[index],
-    0
-  );
+    const numericWeights = weights.map(
+        (weight) => Math.max(0, Number(weight) || 0)
+    );
 
-  return (score / totalWeight) * 100;
+    const totalWeight = numericWeights.reduce(
+        (sum, weight) => sum + weight,
+        0
+    );
+
+    if (totalWeight === 0) return 0;
+
+    // Preserve compatibility with the original mock data.
+    if (Array.isArray(partner.scores)) {
+        const weightedScore = partner.scores.reduce(
+            (sum, value, index) =>
+                sum + (Number(value) || 0) * (numericWeights[index] || 0),
+            0
+        );
+
+        return (weightedScore / totalWeight) * 100;
+    }
+
+    const breakdown = partner.breakdown;
+
+    if (breakdown && typeof breakdown === "object") {
+        const criteriaKeys = [
+            "industry_fit",
+            "audience_overlap",
+            "same_city",
+            "mutual_needs",
+            "similar_size"
+        ];
+
+        // Original Python weights used to generate the breakdown.
+        const originalWeights = [35, 25, 15, 15, 10];
+
+        const weightedScore = criteriaKeys.reduce(
+            (sum, key, index) => {
+                const originalWeight = originalWeights[index];
+                const newWeight = numericWeights[index] || 0;
+
+                // Recover the raw criterion value before applying its new weight.
+                const rawValue =
+                    (Number(breakdown[key]) || 0) / originalWeight;
+
+                return sum + rawValue * newWeight;
+            },
+            0
+        );
+
+        return (weightedScore / totalWeight) * 100;
+    }
+
+    const backendScore = Number(partner.score);
+
+    return Number.isFinite(backendScore) ? backendScore : 0;
 };

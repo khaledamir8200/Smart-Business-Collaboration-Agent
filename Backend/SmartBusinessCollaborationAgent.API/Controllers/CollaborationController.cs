@@ -98,14 +98,22 @@ public class CollaborationController : ControllerBase
                 sessionId, mode, status
             );
 
+            JsonElement? searchFilters = null;
+
+            if (aiResponse.TryGetProperty("search_filters", out var filters))
+            {
+                searchFilters = filters;
+            }
+
             return Ok(new
             {
                 sessionId,
-                mode,                          // new | refined | answer | clarify
-                status,                        // ok | fallback
+                mode,
+                status,
                 isFallback = status == "fallback",
                 reply = Str(aiResponse, "reply"),
-                recommendations                // null when the reply is a question/answer
+                recommendations,
+                searchFilters
             });
         }
         catch (TimeoutException)
@@ -133,6 +141,65 @@ public class CollaborationController : ControllerBase
         finally
         {
             gate.Release();
+        }
+    }
+
+    [EnableRateLimiting("ai")]
+    [HttpPost("brief")]
+    public async Task<IActionResult> GenerateBrief(
+    [FromBody] CollaborationBriefRequest request,
+    CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(request.SessionId))
+        {
+            return BadRequest(new
+            {
+                message = "SessionId is required."
+            });
+        }
+
+        if (string.IsNullOrWhiteSpace(request.PartnerId))
+        {
+            return BadRequest(new
+            {
+                message = "PartnerId is required."
+            });
+        }
+
+        try
+        {
+            var result = await _aiAgentService.GenerateBriefAsync(
+                request.SessionId.Trim(),
+                request.PartnerId.Trim(),
+                request.Language,
+                cancellationToken
+            );
+
+            return Ok(result);
+        }
+        catch (HttpRequestException ex)
+        {
+            _logger.LogError(ex, "Failed to generate collaboration brief.");
+
+            return StatusCode(
+                StatusCodes.Status502BadGateway,
+                new
+                {
+                    message = "Could not generate the collaboration brief."
+                }
+            );
+        }
+        catch (TimeoutException ex)
+        {
+            _logger.LogError(ex, "Collaboration brief generation timed out.");
+
+            return StatusCode(
+                StatusCodes.Status504GatewayTimeout,
+                new
+                {
+                    message = "Brief generation timed out."
+                }
+            );
         }
     }
 }

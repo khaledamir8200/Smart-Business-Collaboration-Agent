@@ -33,13 +33,15 @@ function AgentRefinement({
   };
 
   return (
-    <div
-      className="glass stack"
-      style={{
-        minHeight: "600px",
-        maxHeight: "750px"
-      }}
-    >
+      <div
+          className="glass stack"
+          style={{
+              height: "700px",
+              maxHeight: "calc(100vh - 140px)",
+              minHeight: "400px",
+              overflow: "hidden"
+          }}
+      >
       <h2>Refine with the agent</h2>
 
       <div

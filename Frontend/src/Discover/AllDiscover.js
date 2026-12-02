@@ -20,15 +20,6 @@ function AllDiscover({
 
         if (!trimmedMessage || sending) return;
 
-        // Add the user's message to the shared conversation.
-        setConversation((prev) => [
-            ...prev,
-            {
-                sender: "me",
-                text: trimmedMessage
-            }
-        ]);
-
         setMessage("");
 
         if (typeof onSendMessage === "function") {

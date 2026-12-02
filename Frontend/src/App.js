@@ -18,6 +18,24 @@ import {
     initialWeights
 } from "./Data/mockData";
 
+function normalizePartners(recommendations) {
+    if (!Array.isArray(recommendations)) {
+        return [];
+    }
+
+    return recommendations.map((item) => ({
+        ...item,
+
+        id: String(item.company_id ?? item.id),
+        name: item.name ?? item.company_name ?? "Unknown company",
+        industry: item.industry ?? "Not specified",
+        city: item.city ?? "Not specified",
+        size: item.size ?? item.company_size ?? "Not specified",
+
+        score: Number(item.score ?? 0)
+    }));
+}
+
 function App() {
     const [activePage, setActivePage] = useState("onboard");
 
@@ -82,6 +100,14 @@ function App() {
             const result = await findPartners(businessData, sessionId);
 
             setAiResponse(result);
+
+            const recommendations = normalizePartners(result?.recommendations);
+
+            if (recommendations.length > 0) {
+                setPartners(recommendations);
+                setSelectedPartner(recommendations[0]);
+            }
+
             setAgentCompleted(true);
 
             if (result?.reply) {
@@ -124,6 +150,14 @@ function App() {
             const result = await refinePartners(userMessage, sessionId);
 
             setAiResponse(result);
+
+            const recommendations = normalizePartners(result?.recommendations);
+
+            if (recommendations.length > 0) {
+                setPartners(recommendations);
+                setSelectedPartner(recommendations[0]);
+            }
+
             setAgentCompleted(true);
 
             // Display the agent's reply when available.
@@ -223,6 +257,7 @@ case "shortlist":
                     <AllBrief
                         partner={selectedPartner}
                         weights={weights}
+                        sessionId={sessionId}
                         setActivePage={setActivePage}
                         updatePartnerStatus={updatePartnerStatus}
                     />

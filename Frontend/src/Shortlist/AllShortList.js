@@ -37,27 +37,6 @@ function AllShortlist({
           // Preserve the score calculated by the AI.
           score: Number(item.score ?? 0),
 
-          // Use AI-provided details where available.
-          description:
-            item.reason ??
-            item.description ??
-            "Potential collaboration partner.",
-
-          youGain:
-            item.youGain ??
-            item.you_gain ??
-            "Potential access to new customers and growth opportunities.",
-
-          theyGain:
-            item.theyGain ??
-            item.they_gain ??
-            "Potential mutual business growth.",
-
-          collaborationIdeas:
-            item.collaboration_ideas ?? [],
-
-          firstMessage:
-            item.first_message ?? ""
         }))
       : partners;
 
@@ -97,7 +76,9 @@ function AllShortlist({
 	/>
 
       <div className="stack">
-        <ShortlistHeader />
+         <ShortlistHeader
+             searchFilters={aiResponse?.searchFilters ?? aiResponse?.search_filters}
+              />
 
         {aiRecommendations.length === 0 && (
           <p>

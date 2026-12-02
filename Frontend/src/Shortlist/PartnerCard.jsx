@@ -50,10 +50,6 @@ function PartnerCard({
                 {partner.description}
             </p>
 
-            <div className="row between">
-                <p>You gain: {partner.youGain}</p>
-                <p>They gain: {partner.theyGain}</p>
-            </div>
 
             <div className="row" style={{ gap: "8px" }}>
                 <button className="btn pri" onClick={onOpenBrief}>
@@ -69,7 +65,7 @@ function PartnerCard({
                     {isSaved ? "Saved ✓" : "Save"}
                 </button>
 
-                <button className="btn" onClick={onDismiss}>
+                <button className="btn"onClick={onDismiss}>
                     Dismiss
                 </button>
             </div>

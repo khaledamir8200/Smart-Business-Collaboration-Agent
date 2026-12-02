@@ -69,3 +69,54 @@ export async function findPartners(businessData, sessionId) {
 export async function refinePartners(message, sessionId) {
     return sendToAgent(message, sessionId);
 }
+
+export async function getPartnerBrief(sessionId, partnerId, language = "en") {
+    let response;
+
+    try {
+        response = await fetch(`${API_URL}/api/Collaboration/brief`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                sessionId,
+                partnerId: String(partnerId),
+                language
+            })
+        });
+    } catch (error) {
+        throw new Error(
+            "Unable to connect to the backend while loading the collaboration brief."
+        );
+    }
+
+    const responseText = await response.text();
+
+    let data = null;
+
+    if (responseText.trim()) {
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            data = null;
+        }
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data?.message ||
+            data?.detail ||
+            data?.error ||
+            `Failed to load collaboration brief (HTTP ${response.status}).`
+        );
+    }
+
+    if (data === null) {
+        throw new Error(
+            "The backend returned an empty response or invalid JSON for the collaboration brief."
+        );
+    }
+
+    return data;
+}

@@ -326,6 +326,395 @@ def _norm_tokens(v):
     v = str(v or "").replace(",", ";")
     return [t.strip().lower().replace(" ", "_") for t in v.split(";") if t.strip()]
 
+def _search_constraints(user_text="", me=None, extra=""):
+    me = me or {}
+    text = "\n".join(x for x in (user_text or "", extra or "") if x).casefold()
+    available_cities = {str(c.get("city", "")).strip().casefold() for c in COMPANIES if c.get("city")}
+
+    city_aliases = {
+        "alexandria": (
+            "alexandria",
+            "\u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u064a\u0629",
+            "\u0627\u0633\u0643\u0646\u062f\u0631\u064a\u0629",
+        ),
+        "assiut": (
+            "assiut",
+            "asyut",
+            "\u0623\u0633\u064a\u0648\u0637",
+            "\u0627\u0633\u064a\u0648\u0637",
+        ),
+        "cairo": (
+            "cairo",
+            "\u0627\u0644\u0642\u0627\u0647\u0631\u0629",
+            "\u0642\u0627\u0647\u0631\u0629",
+        ),
+        "giza": (
+            "giza",
+            "\u0627\u0644\u062c\u064a\u0632\u0629",
+            "\u062c\u064a\u0632\u0629",
+        ),
+        "hurghada": (
+            "hurghada",
+            "\u0627\u0644\u063a\u0631\u062f\u0642\u0629",
+        ),
+        "luxor": (
+            "luxor",
+            "\u0627\u0644\u0623\u0642\u0635\u0631",
+            "\u0627\u0642\u0635\u0631",
+        ),
+        "mansoura": (
+            "mansoura",
+            "\u0627\u0644\u0645\u0646\u0635\u0648\u0631\u0629",
+        ),
+        "port said": (
+            "port said",
+            "port_said",
+            "\u0628\u0648\u0631\u0633\u0639\u064a\u062f",
+            "\u0628\u0648\u0631 \u0633\u0639\u064a\u062f",
+        ),
+        "sharm el sheikh": (
+            "sharm el sheikh",
+            "sharm_el_sheikh",
+            "\u0634\u0631\u0645 \u0627\u0644\u0634\u064a\u062e",
+        ),
+        "suez": (
+            "suez",
+            "\u0627\u0644\u0633\u0648\u064a\u0633",
+            "\u0633\u0648\u064a\u0633",
+        ),
+        "tanta": (
+            "tanta",
+            "\u0637\u0646\u0637\u0627",
+        ),
+    }
+
+    raw = me.get("preferred_cities", "")
+    if isinstance(raw, list):
+        raw = ";".join(str(x) for x in raw)
+    raw = str(raw or "").strip()
+    cities = set()
+    city_filter = False
+    if raw and raw.casefold() not in {"any", "anywhere", "all", "none", "no preference"}:
+        city_filter = True
+        for canonical, aliases in city_aliases.items():
+            if any(a.casefold() in raw.casefold() for a in aliases) and canonical.casefold() in available_cities:
+                cities.add(canonical.casefold())
+        cities |= {x.strip().casefold() for x in re.split(r"[,;|/]", raw) if x.strip()} & available_cities
+    location_context = any(x in text for x in (
+        "partners in",
+        "companies in",
+        "search in",
+        "located in",
+        " in ",
+        "preferred cities",
+        "preferred_cities",
+        "only ",
+        "within ",
+        "partner location",
+        "city",
+        "\u0641\u064a ",
+        "\u0641\u064a \u0645\u062f\u064a\u0646\u0629",
+        "\u0641\u064a \u0645\u062d\u0627\u0641\u0638\u0629",
+        "\u0628\u0627\u0644\u0642\u0627\u0647\u0631\u0629",
+        "\u0628\u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u064a\u0629",
+        "\u0628\u0627\u0644\u0627\u0633\u0643\u0646\u062f\u0631\u064a\u0629",
+        "\u0628\u0627\u0644\u0633\u0648\u064a\u0633",
+        "\u0641\u0642\u0637",
+    ))
+
+    if location_context:
+        for canonical, aliases in city_aliases.items():
+            if any(a.casefold() in text for a in aliases) and canonical.casefold() in available_cities:
+                cities.add(canonical.casefold())
+                city_filter = True
+        # Explicitly requested city absent from the dataset remains a filter with no matches.
+        if any(a.casefold() in text for aliases in city_aliases.values() for a in aliases):
+            city_filter = True
+
+    aliases = {
+        "photography": (
+            "photography",
+            "photography studio",
+            "photography studios",
+            "photo studio",
+            "photo studios",
+            "\u062a\u0635\u0648\u064a\u0631",
+            "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u062a\u0635\u0648\u064a\u0631",
+            "\u0627\u0633\u062a\u0648\u062f\u064a\u0648\u0647\u0627\u062a \u062a\u0635\u0648\u064a\u0631",
+        ),
+        "printing": (
+            "printing",
+            "printing company",
+            "printing companies",
+            "print shop",
+            "\u0637\u0628\u0627\u0639\u0629",
+            "\u0645\u0637\u0628\u0639\u0629",
+            "\u0645\u0637\u0627\u0628\u0639",
+        ),
+        "digital_marketing": (
+            "digital_marketing",
+            "digital marketing",
+            "marketing agency",
+            "marketing agencies",
+            "\u062a\u0633\u0648\u064a\u0642 \u0631\u0642\u0645\u064a",
+            "\u0627\u0644\u062a\u0633\u0648\u064a\u0642 \u0627\u0644\u0631\u0642\u0645\u064a",
+            "\u0648\u0643\u0627\u0644\u0629 \u062a\u0633\u0648\u064a\u0642",
+            "\u0634\u0631\u0643\u0627\u062a \u062a\u0633\u0648\u064a\u0642",
+        ),
+        "influencer_marketing": (
+            "influencer_marketing",
+            "influencer marketing",
+            "influencer agency",
+            "influencer agencies",
+            "influencers",
+            "\u062a\u0633\u0648\u064a\u0642 \u0639\u0628\u0631 \u0627\u0644\u0645\u0624\u062b\u0631\u064a\u0646",
+            "\u0627\u0644\u0645\u0624\u062b\u0631\u064a\u0646",
+            "\u0645\u0624\u062b\u0631\u064a\u0646",
+        ),
+        "events": (
+            "events",
+            "event company",
+            "event companies",
+            "event planning",
+            "\u0641\u0639\u0627\u0644\u064a\u0627\u062a",
+            "\u062a\u0646\u0638\u064a\u0645 \u0641\u0639\u0627\u0644\u064a\u0627\u062a",
+            "\u0634\u0631\u0643\u0627\u062a \u062a\u0646\u0638\u064a\u0645 \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a",
+        ),
+        "coworking": (
+            "coworking",
+            "coworking space",
+            "\u0645\u0633\u0627\u062d\u0627\u062a \u0639\u0645\u0644 \u0645\u0634\u062a\u0631\u0643",
+            "\u0645\u0633\u0627\u062d\u0629 \u0639\u0645\u0644 \u0645\u0634\u062a\u0631\u0643\u0629",
+        ),
+        "logistics": (
+            "logistics",
+            "delivery",
+            "shipping",
+            "\u0644\u0648\u062c\u0633\u062a\u064a\u0627\u062a",
+            "\u0627\u0644\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0644\u0648\u062c\u0633\u062a\u064a\u0629",
+            "\u0634\u062d\u0646",
+            "\u062a\u0648\u0635\u064a\u0644",
+        ),
+        "fitness": (
+            "fitness",
+            "gym",
+            "gyms",
+            "\u0644\u064a\u0627\u0642\u0629",
+            "\u062c\u064a\u0645",
+            "\u0635\u0627\u0644\u0629 \u0631\u064a\u0627\u0636\u064a\u0629",
+        ),
+        "food_beverage": (
+            "food_beverage",
+            "food and beverage",
+            "food",
+            "beverage",
+            "\u0623\u063a\u0630\u064a\u0629",
+            "\u0645\u0634\u0631\u0648\u0628\u0627\u062a",
+            "\u0645\u0637\u0627\u0639\u0645",
+        ),
+        "fashion": (
+            "fashion",
+            "clothing",
+            "apparel",
+            "\u0645\u0644\u0627\u0628\u0633",
+            "\u0623\u0632\u064a\u0627\u0621",
+            "\u0628\u0631\u0627\u0646\u062f \u0645\u0644\u0627\u0628\u0633",
+        ),
+    }
+
+    found = {
+        i for i, terms in aliases.items()
+        if i in INDUSTRIES
+        and any(term.casefold() in text for term in terms)
+    }
+    explicit_found = set(found)
+
+    excluded_industries = set()
+
+    exclusion_phrases = (
+        "exclude",
+        "excluding",
+        "without",
+        "don't include",
+        "do not include",
+        "\u0627\u0633\u062a\u0628\u0639\u0627\u062f",
+        "\u0627\u0633\u062a\u0628\u0639\u062f",
+        "\u0628\u062f\u0648\u0646",
+        "\u0645\u0627 \u062a\u0636\u0645\u0646\u0634",
+        "\u0644\u0627 \u062a\u0636\u0645\u0646",
+        "\u0645\u0634 \u0639\u0627\u064a\u0632",
+        "\u0645\u0634 \u0639\u0627\u064a\u0632\u064a\u0646",
+    )
+
+    excluded_industries = set()
+
+    for industry, terms in aliases.items():
+        if industry not in INDUSTRIES:
+            continue
+
+        for term in terms:
+            term_pattern = re.escape(term.casefold())
+            for phrase in exclusion_phrases:
+                pattern = (
+                    re.escape(phrase.casefold())
+                    + r".{0,60}"
+                    + term_pattern
+                )
+
+                if re.search(pattern, text):
+                    excluded_industries.add(industry)
+                    break
+
+            if industry in excluded_industries:
+                break
+
+    # An excluded industry must not remain a requested industry.
+    found -= excluded_industries
+    explicit_found -= excluded_industries
+
+    # If no industry remains explicitly requested, use complementary industries.
+    if not found:
+        found = (
+            set(COMPLEMENTARY.get((me.get("industry") or "").lower(), set()))
+            & set(INDUSTRIES)
+        )
+
+    found -= excluded_industries
+
+    strict_phrases = (
+        "only ",
+        "only_",
+        "exclusively",
+        "must have",
+        "must include",
+        "فقط",
+        "حصريًا",
+    )
+
+    priority_phrases = (
+        "prioritize",
+        "prioritise",
+        "prefer",
+        "focus on",
+        "give priority",
+    )
+
+    partner_type_phrases = (
+        "photography studio",
+        "photography studios",
+        "photo studio",
+        "photo studios",
+        "digital marketing agency",
+        "digital marketing agencies",
+        "marketing agency",
+        "marketing agencies",
+        "influencer agency",
+        "influencer agencies",
+        "printing company",
+        "printing companies",
+        "print shop",
+        "print shops",
+        "event company",
+        "event companies",
+        "event planning",
+        "coworking space",
+        "coworking spaces",
+        "logistics company",
+        "logistics companies",
+        "fitness center",
+        "fitness centers",
+        "gyms",
+        "fashion companies",
+        "clothing companies",
+        "\u0634\u0631\u0643\u0627\u062a \u062a\u0633\u0648\u064a\u0642 \u0631\u0642\u0645\u064a",
+        "\u0634\u0631\u0643\u0629 \u062a\u0633\u0648\u064a\u0642 \u0631\u0642\u0645\u064a",
+        "\u0648\u0643\u0627\u0644\u0627\u062a \u062a\u0633\u0648\u064a\u0642",
+        "\u0627\u0633\u062a\u0648\u062f\u064a\u0648\u0647\u0627\u062a \u062a\u0635\u0648\u064a\u0631",
+        "\u0634\u0631\u0643\u0627\u062a \u062a\u0633\u0648\u064a\u0642 \u0639\u0628\u0631 \u0627\u0644\u0645\u0624\u062b\u0631\u064a\u0646",
+    )
+
+    is_priority_request = any(
+        phrase in text for phrase in priority_phrases
+    )
+
+    strict = (
+        bool(explicit_found)
+        and (
+            any(phrase in text for phrase in strict_phrases)
+            or (
+                not is_priority_request
+                and any(
+                    phrase in text
+                    for phrase in partner_type_phrases
+                )
+            )
+        )
+    )
+
+    soft = any(
+        x in text
+        for x in (
+            "prioritize",
+            "prioritise",
+            "prefer",
+            "focus on",
+            "give priority",
+        )
+    )
+    excluded_names = set()
+    for company in COMPANIES:
+        name = str(company.get("name", "")).strip()
+        if name and re.search(r"(?:exclude|excluding|without|don't include|do not include|استبعد|بدون).{0,45}" + re.escape(name.casefold()), text):
+            excluded_names.add(name.casefold())
+
+    partner_size = None
+    if any(x in text for x in ("small companies", "small businesses", "شركات صغيرة")):
+        partner_size = "small"
+    elif any(x in text for x in ("medium companies", "medium businesses", "شركات متوسطة")):
+        partner_size = "medium"
+    elif any(x in text for x in ("large companies", "large businesses", "شركات كبيرة")):
+        partner_size = "large"
+    return {
+    "cities": cities,
+    "city_filter": city_filter,
+    "industries": found,
+    "explicit_industries": explicit_found,
+    "strict_industries": strict and bool(found),
+    "priority_industries": found if soft else set(),
+    "excluded_industries": excluded_industries,
+    "excluded_names": excluded_names,
+    "partner_size": partner_size,
+    }
+
+
+def _filter_candidates(rows, user_text="", me=None, extra=""):
+    constraints = _search_constraints(user_text, me, extra)
+    result = []
+    for row in rows:
+        score, breakdown, company = row
+        industry = str(company.get("industry", "")).casefold()
+        city = str(company.get("city", "")).strip().casefold()
+        name = str(company.get("name", "")).strip().casefold()
+        if constraints["city_filter"] and city not in constraints["cities"]:
+            continue
+        if industry in constraints["excluded_industries"] or name in constraints["excluded_names"]:
+            continue
+        if constraints["strict_industries"] and industry not in constraints["industries"]:
+            continue
+        if constraints["partner_size"] and str(company.get("size", "")).casefold() != constraints["partner_size"]:
+            continue
+        result.append(row)
+    priorities = constraints["priority_industries"]
+    if priorities:
+        result.sort(key=lambda row: (str(row[2].get("industry", "")).casefold() in priorities, row[0]), reverse=True)
+    return result
+
+
+
+def requested_cities(user_text, me=None):
+    constraints = _search_constraints(user_text, me or {})
+    return {str(c.get("city", "")).strip() for c in COMPANIES
+            if str(c.get("city", "")).strip().casefold() in constraints["cities"]}
 
 def clean_profile(p, base=None):
     out = dict(base or {})
@@ -335,6 +724,12 @@ def clean_profile(p, base=None):
     for k, vocab in (("target_audience", AUDIENCES), ("offers", NEEDS), ("looking_for", NEEDS)):
         if p.get(k) is not None:
             out[k] = ";".join(t for t in _norm_tokens(p[k]) if t in vocab)
+    if p.get("preferred_cities") is not None:
+        cities = p["preferred_cities"]
+        if isinstance(cities, list):
+            cities = ";".join(str(city) for city in cities)
+        out["preferred_cities"] = str(cities or "").strip()
+
     for k, allowed in (("goal", {"reach", "sales", "events", "credibility"}),
                        ("budget", {"low", "medium", "high"})):
         v = str(p.get(k) or "").strip()
@@ -421,39 +816,34 @@ OPENAI_TOOLS = [{"type": "function", "function": {"name": t["name"], "descriptio
                                                   "parameters": t["input_schema"]}} for t in TOOLS]
 
 
-def execute_tool(name, args, me):
+
+def requested_industries(user_text, me):
+    return _search_constraints(user_text, me or {}).get("industries", set())
+
+
+def execute_tool(name, args, me, user_text="", extra=""):
     if name == "search_companies":
-        wanted = {str(i).lower() for i in args.get("industries", [])}
-        # best 10 overall among the requested industries (no per-industry cap), case-insensitive
-        pool = [(s, c) for s, _, c in ranked_candidates(me) if c["industry"].lower() in wanted]
-        # LLM may pass an industry that doesn't exist -> fall back to the best overall
-        if not pool:
-            pool = [(s, c) for s, _, c in ranked_candidates(me, limit=10)]
+        constraints = _search_constraints(user_text, me, extra)
+        rows = _filter_candidates(ranked_candidates(me), user_text, me, extra)
+        if not rows and not constraints["city_filter"] and not constraints["strict_industries"]:
+            tool_industries = {str(i).casefold() for i in args.get("industries", [])}
+            if tool_industries:
+                rows = _filter_candidates(ranked_candidates(me, industries=tool_industries), user_text, me, extra)
+        wanted = constraints["industries"] or {str(row[2].get("industry", "")).casefold() for row in rows}
+        by_industry = {}
+        for row in rows:
+            by_industry.setdefault(str(row[2].get("industry", "")).casefold(), []).append(row)
+        pool = []
+        for industry in sorted(wanted):
+            pool.extend(by_industry.get(industry, [])[:5])
+        included = {row[2]["id"] for row in pool}
+        pool.extend(row for row in rows if row[2]["id"] not in included)
+        pool = pool[:10]
         return [{"id": c["id"], "name": c["name"], "industry": c["industry"], "city": c["city"],
-                 "score": s, "offers": c["offers"], "looking_for": c["looking_for"],
-                 "description": (c["description"] or "")[:120]}
-                for s, c in pool[:10]]
+                 "size": c.get("size", ""), "score": score, "offers": c["offers"],
+                 "looking_for": c["looking_for"], "description": (c["description"] or "")[:120]}
+                for score, _, c in pool]
     return {"error": f"unknown tool {name}"}
-
-
-SYSTEM = f"""You are a business partnership agent. Find the best collaboration partners for a company.
-Available industries: {INDUSTRIES}
-
-Workflow:
-1. SEARCH: call search_companies once with all relevant partner industries. The results already
-   include a compatibility score computed by code, plus each company's key details.
-2. SUBMIT: call submit_recommendations once with the best 5 candidates (prefer higher scores,
-   but skip a candidate if it is clearly irrelevant to the user's request).
-
-Rules:
-- Never invent company facts; use only the data returned by search_companies.
-- Each recommendation must include a specific reason, exactly 3 practical collaboration ideas,
-  and a first outreach message of at most 60 words.
-- Never use placeholders like [Name]. Address the candidate by company name and sign with the user's company name.
-- Use the same language as the user's original request.
-- Follow extra user instructions.
-"""
-
 
 def _clean(msg):
     """Keep only what the API needs. msg.model_dump() also carries the model's 'reasoning', which
@@ -469,80 +859,184 @@ def _clean(msg):
 def _force(name):
     return {"type": "function", "function": {"name": name}}
 
+SYSTEM = f"""You are a business partnership agent. Find the best collaboration partners for a company.
+Available industries: {INDUSTRIES}
+
+Workflow:
+1. SEARCH: call search_companies once with all relevant partner industries. The results already
+   include a compatibility score computed by code, plus each company's key details.
+2. SUBMIT: provide the best 5 candidates, preferring higher scores,
+   but skip a candidate if it is clearly irrelevant to the user's request.
+
+Rules:
+- Never invent company facts; use only the data returned by search_companies.
+- Each recommendation must include a specific reason, exactly 3 practical collaboration ideas,
+  and a first outreach message of at most 60 words.
+- Never use placeholders like [Name]. Address the candidate by company name and sign with the user's company name.
+- Use the same language as the user's original request.
+- Follow extra user instructions.
+"""
 
 def run_agent(me, user_text="", extra="", max_steps=4):
+    """Search with the search tool, then generate the final recommendation JSON.
+
+    Groq may reject a forced second tool call when the model does not emit a tool
+    call. The final submission is therefore generated through llm_json, which is
+    already used elsewhere in this module and does not require tool calling.
+    """
     content = "Company profile:\n" + json.dumps(me, ensure_ascii=False)
     if user_text:
         content += "\n\nUser's original request:\n" + user_text
     if extra:
         content += "\n\nExtra instructions from the user (must follow):\n" + extra
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]
-    trace, result = [], None   # trace = what the agent did (shown in the UI)
-    searched = False
 
-    for step in range(max_steps):
-        # step 1 -> must search, afterwards -> must submit (2 LLM calls per run)
-        choice = _force("submit_recommendations") if searched else _force("search_companies")
-        resp = llm_call(messages=messages, tools=OPENAI_TOOLS, tool_choice=choice,
-                        max_tokens=3000, temperature=0.3,
-                        extra_body={"reasoning_effort": "low"})
+    trace = []
+
+    # STEP 1: Search candidates using the existing tool.
+    try:
+        resp = llm_call(
+            messages=[
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": content}
+            ],
+            tools=OPENAI_TOOLS,
+            tool_choice=_force("search_companies"),
+            max_tokens=3000,
+            temperature=0.3,
+            extra_body={"reasoning_effort": "low"}
+        )
         msg = resp.choices[0].message
-        tool_names = [call.function.name for call in (msg.tool_calls or [])]
-        log(f"[AGENT] Step {step + 1}: {tool_names or 'No tools'}")
-        messages.append(_clean(msg))
+        tool_calls = msg.tool_calls or []
+        tool_names = [call.function.name for call in tool_calls]
+        log(f"[AGENT] Search step: {tool_names or 'No tools'}")
+
         if msg.content and msg.content.strip():
             trace.append({"type": "thought", "text": msg.content.strip()})
-        if not msg.tool_calls:
-            break
-        for call in msg.tool_calls:
-            name = call.function.name
+
+        search_results = None
+        for call in tool_calls:
             try:
                 args = json.loads(call.function.arguments or "{}")
             except json.JSONDecodeError:
                 args = {}
-            trace.append({"type": "tool_call", "tool": name, "input": args})
-            if name == "submit_recommendations":
-                result, out = args, "Submitted."
-            else:
-                searched = True
-                out = json.dumps(execute_tool(name, args, me), ensure_ascii=False)
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": out})
-        if result:
-            break
-    return {"trace": trace, "result": result}
+
+            trace.append({
+                "type": "tool_call",
+                "tool": call.function.name,
+                "input": args
+            })
+
+            if call.function.name == "search_companies":
+                search_results = execute_tool(call.function.name, args, me, user_text, extra)
+
+        if search_results is None:
+            log("[AGENT] search_companies was not returned by the model.")
+            return {"trace": trace, "result": None}
+
+        if not search_results:
+            log("[AGENT] Search returned no candidates.")
+            return {"trace": trace, "result": None}
+
+    except Exception as e:
+        log(f"[AGENT] Search failed: {repr(e)[:300]}")
+        raise
+
+    # STEP 2: Generate the equivalent of submit_recommendations as structured JSON.
+    # This avoids the failing forced second tool call while preserving the same output schema.
+    submit_system = """You are the final submission stage of a business collaboration agent.
+Return ONLY one valid JSON object with this structure:
+{
+  "plan_summary": "short strategy summary",
+  "recommendations": [
+    {
+      "company_id": "exact ID from candidates",
+      "rank": 1,
+      "reason": "specific reason this company fits the business and request",
+      "collaboration_ideas": ["idea 1", "idea 2", "idea 3"],
+      "first_message": "personalized outreach message, maximum 60 words"
+    }
+  ],
+  "rejected": []
+}
+Rules:
+- Use only companies and facts in the supplied candidate list. Never invent company IDs or facts.
+- Recommend 5 relevant candidates when at least 5 candidates are available.
+- Respect industries explicitly named by the user. If the candidate list contains suitable companies
+  from each requested industry, include at least one from each requested industry before choosing a
+  second company from any one industry. Fill remaining slots by compatibility score.
+- Compatibility scores are computed by Python; use them as evidence, but do not invent score values.
+- Copy company_id exactly from the candidate list.
+- Give a specific, personalized reason for every recommendation.
+- Include exactly 3 practical collaboration ideas per recommendation.
+- The outreach message must be no more than 60 words and address the partner company by its actual name.
+- Sign with the user's business name only when the profile contains a real name. If the profile name is
+  empty or equals the default "Your business", do not write that placeholder and do not invent a name;
+  omit the signature instead.
+- Include company size only when it is present in the supplied candidate data; never guess it.
+- Follow the user's extra instructions and use the same language as the original request.
+- Return valid JSON only, without Markdown fences.
+"""
+    submit_user = (
+        "COMPANY PROFILE:\n" + json.dumps(me, ensure_ascii=False)
+        + "\n\nORIGINAL USER REQUEST:\n" + (user_text or "")
+        + "\n\nEXTRA INSTRUCTIONS:\n" + (extra or "None")
+        + "\n\nSEARCH RESULTS (the only allowed recommendation candidates):\n"
+        + json.dumps(search_results, ensure_ascii=False)
+    )
+
+    try:
+        result = llm_json(submit_system, submit_user, max_tokens=3000)
+        if not isinstance(result, dict) or not isinstance(result.get("recommendations"), list):
+            raise ValueError("The model returned an unexpected recommendation structure.")
+
+        # Record this as the logical submit stage in the UI trace.
+        trace.append({
+            "type": "tool_call",
+            "tool": "submit_recommendations",
+            "input": result
+        })
+        log(f"[AGENT] Submitted {len(result['recommendations'])} recommendations.")
+        return {"trace": trace, "result": result}
+
+    except Exception as e:
+        log(f"[AGENT] Recommendation generation failed: {repr(e)[:300]}")
+        raise
 
 
 # ---------------------------------------------------------------
 # 4. POST-PROCESSING + FALLBACK
 # ---------------------------------------------------------------
-def finalize(me, result):
-    """Trust Python for scores/names; drop any company id the LLM made up."""
+
+def finalize(me, result, user_text="", extra=""):
     recs, seen = [], set()
+    allowed_ids = {row[2]["id"] for row in _filter_candidates(ranked_candidates(me), user_text, me, extra)}
     for r in result.get("recommendations", []):
         other = BY_ID.get(str(r.get("company_id")))
-        if not other or other["id"] in seen:
+        if not other or other["id"] in seen or other["id"] not in allowed_ids:
             continue
         seen.add(other["id"])
         total, bd = score_pair(me, other)
         r.update(company_id=other["id"], name=other["name"], industry=other["industry"],
-                 city=other["city"], score=total, breakdown=bd)
+                 city=other["city"], size=other.get("size", ""), score=total, breakdown=bd)
         recs.append(r)
-    recs.sort(key=lambda x: int(x.get("rank") or 99))
+    recs.sort(key=lambda x: x["score"], reverse=True)
     for i, r in enumerate(recs, 1):
         r["rank"] = i
     result["recommendations"] = recs
     return result
 
 
-def fallback_result(me, top_n=5):
+def fallback_result(me, user_text="", top_n=5, extra=""):
+    candidates = _filter_candidates(ranked_candidates(me), user_text, me, extra)
     recs = []
-    for i, (s, b, c) in enumerate(ranked_candidates(me, limit=top_n), 1):
-        recs.append({"rank": i, "company_id": c["id"], "name": c["name"], "industry": c["industry"],
-                     "city": c["city"], "score": s, "breakdown": b, "reason": "",
+    for score, breakdown, company in candidates[:top_n]:
+        recs.append({"rank": len(recs) + 1, "company_id": company["id"], "name": company["name"],
+                     "industry": company["industry"], "city": company["city"], "size": company.get("size", ""),
+                     "score": score, "breakdown": breakdown, "reason": "",
                      "collaboration_ideas": [], "first_message": ""})
-    return {"plan_summary": "The AI explanation service is unavailable, so these are ranked by "
-                            "compatibility score only.", "recommendations": recs, "rejected": []}
-
+    summary = ("The AI explanation service is unavailable. These partners match the available search filters and are ranked by compatibility score."
+               if recs else "No companies matched the selected search filters. Try broadening the partner locations, industries, or company-size requirements.")
+    return {"plan_summary": summary, "recommendations": recs, "rejected": []}
 
 def match(me, user_text="", extra=""):
     """Run the agent once (one run at a time). Falls back to pure scoring if the LLM fails
@@ -551,7 +1045,7 @@ def match(me, user_text="", extra=""):
         try:
             out = run_agent(me, user_text, extra)
             if out["result"]:
-                result = finalize(me, out["result"])
+                result = finalize(me, out["result"], user_text=user_text, extra=extra)
                 if result["recommendations"]:
                     return {"status": "ok", "trace": out["trace"], "result": result}
             log(f"Agent: no usable result. Last trace items: {out['trace'][-3:]}")
@@ -559,8 +1053,11 @@ def match(me, user_text="", extra=""):
             log("Agent: rate limit, using fallback.")
         except Exception as e:
             log(f"Agent failed: {repr(e)[:300]}")
-    return {"status": "fallback", "trace": [], "result": fallback_result(me)}
-
+    return {
+        "status": "fallback",
+        "trace": [],
+        "result": fallback_result(me, user_text=user_text, extra=extra)
+    }
 
 # ---------------------------------------------------------------
 # 5. CONVERSATION (what the end user actually talks to)
@@ -568,21 +1065,74 @@ def match(me, user_text="", extra=""):
 SESSIONS = {}
 
 ROUTER_SYSTEM = f"""You are the partnership agent, continuing a conversation with a business owner.
-You receive: their profile, your current recommendations, scored candidates, and their new message.
-Decide ONE action and return ONLY a JSON object:
+You receive: their profile, current recommendations, scored candidates, and the user's new message.
+
+Decide ONE action and return ONLY a valid JSON object:
 {{"action": "answer" | "refine", "answer": "...", "profile_updates": {{}}, "instructions": "..."}}
 
-- "answer": the user asks a question (why a company ranks where it does, why one is missing,
-  compare two, explain a score). Put the reply in "answer" using ONLY the data provided
-  (each breakdown value is out of its maximum, given in score_maxima). Max 80 words.
-- "refine": the user wants different results (a filter, an exclusion, other needs, a new goal,
-  a different tone for messages). Put changed profile fields in "profile_updates"
-  (allowed values: industry in {INDUSTRIES}; audience in {AUDIENCES}; offers/looking_for in {NEEDS};
-  city in English) and a short English instruction for the search agent in "instructions"
-  (for example: "exclude Nile Events; prefer partners that target students; write messages casually").
-Write "answer" in the user's language.
-    - If several candidates have the same score, say they are tied and the order between them is not meaningful.
-   Never invent reasons that are not in the data provided (for example alphabetical order)."""
+ACTION SELECTION:
+- Use "answer" when the user asks a question, requests an explanation,
+  asks why a company ranks where it does, compares companies, or asks why
+  a company is missing. Answer using ONLY the provided data, including
+  score_maxima and breakdowns. Maximum 80 words.
+- Use "refine" when the user wants to change, narrow, expand, or personalize
+  the search results in any way.
+
+REFINEMENT:
+Understand the user's intent from the meaning of their message, not only
+from exact keywords or example phrases.
+
+The user may request changes to:
+- Partner industries or company types.
+- Preferred partner cities or geographic areas.
+- Business goals, budget, or collaboration priorities.
+- Target audience or complementary needs.
+- Company exclusions or inclusions.
+- Company size, ranking priorities, or other supported search criteria.
+- Tone or style of suggested collaboration messages.
+
+PROFILE UPDATES:
+Return ONLY the profile fields that genuinely need to change.
+Preserve every other existing profile field.
+
+Allowed profile fields:
+- industry: one of {INDUSTRIES}
+- target_audience: values from {AUDIENCES}
+- offers and looking_for: values from {NEEDS}
+- city: the location of the user's own business
+- preferred_cities: preferred locations for partner companies
+- goal: reach, sales, events, or credibility
+- budget: low, medium, or high
+
+CRITICAL DISTINCTIONS:
+- "city" always means where the user's own business is based.
+- "preferred_cities" means where the user wants to find partners.
+- A request to search for partners in a different city must update
+  preferred_cities, not city.
+- Never change the user's business details unless the user explicitly
+  asks to change those details.
+- Do not invent profile information or unsupported database filters.
+- If a requested criterion cannot be represented by a profile field,
+  express it clearly in "instructions" so the search agent can apply it
+  when supported by the existing search implementation.
+- Treat explicit restrictions such as "only", "exclude", and "must have"
+  as constraints, not merely preferences.
+- Never claim a constraint was applied unless the returned search results
+  actually satisfy it.
+
+INSTRUCTIONS:
+Provide concise English instructions describing the requested search changes.
+Include all relevant constraints and priorities from the user's message.
+Do not silently discard any part of the request.
+Do not turn a strict requirement into a soft preference.
+Do not invent companies or claim unsupported capabilities.
+
+ANSWERS:
+- Write the answer in the user's language.
+- If multiple candidates have equal scores, explain that they are tied.
+- Never invent reasons, scores, company details, or ranking logic.
+- Return only the JSON object, without markdown or extra text.
+"""
 
 
 def new_state():
@@ -606,6 +1156,26 @@ def chat_state(state, message, hints=None):
         out = {"mode": "error", "reply": f"Sorry, something went wrong ({str(e)[:100]}). Please try again.",
                "profile": s["profile"], "status": "error", "trace": [], "result": None}
     s["msgs"].append({"role": "assistant", "content": out["reply"]})
+
+    if s.get("profile") is not None:
+        user_text = "\n".join(
+            m["content"]
+            for m in s["msgs"]
+            if m["role"] == "user"
+        )
+
+        constraints = _search_constraints(
+            user_text=user_text,
+            me=s["profile"],
+        )
+
+        out["search_filters"] = {
+            "cities": sorted(constraints["cities"]),
+            "city_filter": constraints["city_filter"],
+            "industries": sorted(constraints["explicit_industries"]),
+            "strict_industries": constraints["strict_industries"],
+        }
+
     return out
 
 
